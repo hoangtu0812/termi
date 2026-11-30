@@ -8,6 +8,8 @@ Mọi thay đổi đáng chú ý của termi được ghi ở đây. Định d�
 
 ## [Unreleased]
 
+## [1.20.0] - 2026-11-30
+
 ### Thêm
 - Git: màn Đồ thị toàn chiều rộng (nút Đồ thị mới phía trên Lịch sử) hiện mỗi commit một dòng, chia cột nhánh/tag, đồ thị, nội dung, tác giả, commit và thời gian, nhãn nhánh tô theo màu làn, có dòng "Thay đổi chưa commit" ở đầu, màn hình nhỏ thì bớt cột.
 
