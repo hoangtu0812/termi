@@ -4,7 +4,7 @@
 .spanel { flex:1; min-height:0; display:flex; flex-direction:column; }
 @media (max-width: 899px) { .only-desktop, .sresize { display:none !important; } }
 @media (min-width: 900px) {
-  html, body { font-size:13.5px; }
+  html, body { font-size:13px; }
   #app { grid-template-columns:auto minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; }
   .statusbar {
     grid-column:1 / -1; display:flex; align-items:center; gap:2px; height:26px; padding:0 8px;
@@ -39,7 +39,7 @@
   }
   #side > .bar .brand { flex:none; margin-bottom:8px; }
   #side > .bar .brand span { display:none; }
-  #side > .bar .ibtn { width:38px; height:38px; border-radius:10px; }
+  #side > .bar .ibtn { width:38px; height:38px; border-radius:6px; }
   #acts { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; }
   #acts .ibtn { position:relative; color:var(--faint); }
   #acts .ibtn.on { color:var(--fg); background:var(--hover); }
@@ -57,7 +57,7 @@
 @media (hover: hover) and (pointer: fine) { #keys, #keys2 { display:none; } }
 @media (min-width: 900px) {
   #sidebody .toolbar { gap:6px; padding:6px 10px; }
-  #sidebody select.sel { height:30px; border-radius:7px; }
+  #sidebody select.sel { height:30px; border-radius:6px; }
   #sidebody .btn.sm { height:28px; padding:0 8px; font-size:12.5px; }
   #sidebody .ibtn { width:30px; height:30px; }
   .row { min-height:28px; padding:3px 12px; padding-left:calc(10px + var(--depth, 0) * 16px); gap:8px; }
@@ -66,6 +66,7 @@
   .grp { padding:8px 12px 2px; font-size:11px; }
   .chg { min-height:28px; padding:2px 6px 2px 12px; gap:8px; border-bottom-color:transparent; }
   .chg .badge { width:17px; height:17px; font-size:10px; }
+  #sidebody .chg .ibtn { width:24px; height:24px; }
   .cm { height:44px; }
   .cm-body { gap:1px; }
   .cm-msg { font-size:13px; }

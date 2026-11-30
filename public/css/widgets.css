@@ -67,7 +67,7 @@ dialog.palette { width:min(94vw, 620px); padding:0; margin-top:10vh; }
   width:100%;
   padding:8px 10px;
   border:0;
-  border-radius:8px;
+  border-radius:6px;
   background:transparent;
   text-align:left;
 }
@@ -99,13 +99,13 @@ dialog.palette { width:min(94vw, 620px); padding:0; margin-top:10vh; }
   gap:6px;
   padding:10px;
   border:1px solid var(--line2);
-  border-radius:10px;
+  border-radius:6px;
   background:var(--card);
 }
 .qtop { display:flex; gap:6px; align-items:center; }
 .qrow input, .qrow textarea {
   padding:6px 8px;
-  border-radius:8px;
+  border-radius:6px;
   border:1px solid var(--line2);
   background:var(--panel);
   color:var(--fg);
@@ -120,7 +120,7 @@ dialog.palette { width:min(94vw, 620px); padding:0; margin-top:10vh; }
 .qh { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
 .qr { display:inline-flex; align-items:center; gap:6px; }
 .nform .qh .tm {
-  width:auto; height:34px; padding:4px 8px; border-radius:8px; border:1px solid var(--line2);
+  width:auto; height:34px; padding:4px 8px; border-radius:6px; border:1px solid var(--line2);
   background:var(--card); color:var(--fg); font-size:14px;
 }
 .muted { display:flex; flex-wrap:wrap; gap:6px; align-items:center; } .muted small { width:100%; color:var(--faint); }
@@ -143,7 +143,7 @@ dialog.palette { width:min(94vw, 620px); padding:0; margin-top:10vh; }
 }
 #updbar button { height:28px; padding:0 12px; border:0; border-radius:99px; background:var(--acc); color:#fff; }
 .outbox {
-  display:flex; align-items:center; gap:8px; margin:8px 8px 0; padding:6px 6px 6px 12px; border-radius:12px;
+  display:flex; align-items:center; gap:8px; margin:8px 8px 0; padding:6px 6px 6px 12px; border-radius:6px;
   background:var(--warn-soft); border:1px solid color-mix(in srgb, var(--warn) 40%, transparent); font-size:13px;
 }
 .outbox .ob-t { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }

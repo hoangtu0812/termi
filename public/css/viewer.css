@@ -10,7 +10,7 @@
   text-align:left;
 }
 #v-body pre { margin:0; padding:12px 14px 40px; font:12.5px/1.55 var(--mono); white-space:pre; tab-size:4; }
-#v-body img { max-width:100%; display:block; margin:16px auto; border-radius:8px; }
+#v-body img { max-width:100%; display:block; margin:16px auto; border-radius:6px; }
 .dv .chead { display:flex; flex-direction:column; gap:6px; padding:14px; border-bottom:1px solid var(--line); }
 .dv .chead b { font-size:15px; } .dv .chead p { margin:0; white-space:pre-wrap; font-size:13px; color:var(--dim); }
 .dv .chead small { font:12px var(--mono); color:var(--faint); }

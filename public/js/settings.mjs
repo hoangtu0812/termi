@@ -37,6 +37,7 @@ function langPicker() {
 }
 
 const ACCENT_NAMES = {
+  indigo: () => t('Chàm'),
   orange: () => t('Cam'),
   violet: () => t('Tím'),
   blue: () => t('Xanh dương'),

@@ -7,9 +7,9 @@ export const THEMES = {
   dark: [t('Tối'), 'moon'],
   slate: [t('Xanh đêm'), 'layers'],
 };
-export const ACCENTS = { orange: '#e07a55', violet: '#8b5cf6', blue: '#3b82f6', green: '#22c55e' };
+export const ACCENTS = { indigo: '#6d6ff5', orange: '#e07a55', violet: '#a78bfa', blue: '#60a5fa', green: '#34d399' };
 const ACCENT_KEY = 'termi-accent';
-const THEME_COLORS = { light: '#ffffff', dark: '#0d0e11', slate: '#090d16' };
+const THEME_COLORS = { light: '#fafafa', dark: '#09090b', slate: '#090d16' };
 let colorScheme = null;
 const lightQuery = () => colorScheme ?? matchMedia('(prefers-color-scheme: light)');
 export function themePref() {
@@ -30,11 +30,11 @@ function applyTheme() {
 }
 const TERM_THEMES = {
   dark: {
-    background: '#0d0e11',
-    foreground: '#d9dbe1',
-    cursor: '#e07a55',
-    cursorAccent: '#0d0e11',
-    selectionBackground: '#e07a5544',
+    background: '#09090b',
+    foreground: '#e4e4e7',
+    cursor: '#6d6ff5',
+    cursorAccent: '#09090b',
+    selectionBackground: '#6d6ff555',
     black: '#1b1d23',
     red: '#ef6b73',
     green: '#5fc48a',
@@ -53,11 +53,11 @@ const TERM_THEMES = {
     brightWhite: '#f2f3f5',
   },
   light: {
-    background: '#f7f7f8',
-    foreground: '#1f2329',
-    cursor: '#c95f3a',
-    cursorAccent: '#f7f7f8',
-    selectionBackground: '#c95f3a33',
+    background: '#fafafa',
+    foreground: '#18181b',
+    cursor: '#4f46e5',
+    cursorAccent: '#fafafa',
+    selectionBackground: '#4f46e533',
     black: '#1f2329',
     red: '#d33f49',
     green: '#1f9d5c',
@@ -78,9 +78,9 @@ const TERM_THEMES = {
 };
 export function accentPref() {
   try {
-    return ACCENTS[localStorage.getItem(ACCENT_KEY)] ? localStorage.getItem(ACCENT_KEY) : 'orange';
+    return ACCENTS[localStorage.getItem(ACCENT_KEY)] ? localStorage.getItem(ACCENT_KEY) : 'indigo';
   } catch {
-    return 'orange';
+    return 'indigo';
   }
 }
 
