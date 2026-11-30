@@ -38,7 +38,7 @@ async function freePath(dir, name) {
   return target;
 }
 
-export function fileOpRoutes({ paths }) {
+export function fileOpRoutes({ paths, trash }) {
   return {
     async 'POST /api/fs/mkdir'(_, body) {
       const target = await freePath(await paths.need(body.dir), body.name);
@@ -55,7 +55,7 @@ export function fileOpRoutes({ paths }) {
 
     async 'POST /api/fs/delete'(_, body) {
       const { full } = await existingEntry(paths, body.path);
-      await fs.rm(full, { recursive: true });
+      await trash(full);
       return { ok: true };
     },
 
