@@ -9,6 +9,7 @@ Mọi thay đổi đáng chú ý của termi được ghi ở đây. Định d�
 ## [Unreleased]
 
 ### Thay đổi
+- Duyệt file dạng cây: chạm vào thư mục để mở ngay tại chỗ, thư mục đang mở vẫn mở sau khi tải lại, nháy đúp vẫn vào hẳn thư mục.
 - Trên màn hình rộng (từ 900 px), panel File và Git gọn hơn: hàng thấp hơn, thanh công cụ nhỏ hơn, hàng commit cao 44 px, nên thấy thêm khoảng một nửa số dòng.
 
 ### Sửa
