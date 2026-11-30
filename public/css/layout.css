@@ -55,3 +55,19 @@
   .seg button { padding:5px 10px; font-size:13px; }
 }
 @media (hover: hover) and (pointer: fine) { #keys, #keys2 { display:none; } }
+@media (min-width: 900px) {
+  #sidebody .toolbar { gap:6px; padding:6px 10px; }
+  #sidebody select.sel { height:30px; border-radius:7px; }
+  #sidebody .btn.sm { height:28px; padding:0 8px; font-size:12.5px; }
+  #sidebody .ibtn { width:30px; height:30px; }
+  .row { min-height:28px; padding:3px 12px; padding-left:calc(10px + var(--depth, 0) * 16px); gap:8px; }
+  .row { border-bottom-color:transparent; }
+  .row svg.i { width:16px; height:16px; }
+  .grp { padding:8px 12px 2px; font-size:11px; }
+  .chg { min-height:28px; padding:2px 6px 2px 12px; gap:8px; border-bottom-color:transparent; }
+  .chg .badge { width:17px; height:17px; font-size:10px; }
+  .cm { height:44px; }
+  .cm-body { gap:1px; }
+  .cm-msg { font-size:13px; }
+  .cm-meta { font-size:11.5px; }
+}

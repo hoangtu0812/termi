@@ -111,6 +111,7 @@
   gap:10px;
   width:100%;
   padding:10px 14px;
+  padding-left:calc(14px + var(--depth, 0) * 16px);
   border:0;
   border-bottom:1px solid var(--line);
   background:transparent;
@@ -131,6 +132,7 @@ select.sel {
   max-width:100%;
   min-width:0;
 }
+#g-branch { flex:1 1 8em; min-width:8em; }
 .grp {
   padding:12px 14px 4px;
   display:flex;

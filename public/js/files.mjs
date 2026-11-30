@@ -24,6 +24,74 @@ export function fileIcon(f) {
   const ext = f.name.includes('.') ? f.name.split('.').pop().toLowerCase() : '';
   return FT[ext] || ['file', 'var(--dim)'];
 }
+const expanded = new Set();
+
+function gitMark(f) {
+  const changedInside = f.git === '•';
+  const mark = el('span', changedInside ? 'gdot' : 'badge ' + f.git, changedInside ? '' : f.git);
+  mark.title = changedInside ? t('Có thay đổi bên trong') : GIT_MARK_LABELS[f.git]?.() || f.git;
+  return mark;
+}
+
+function twisty(f) {
+  if (!f.dir) return el('span', 'tw');
+  const holder = el('span', 'tw');
+  holder.innerHTML = icon('chevron');
+  return holder;
+}
+
+function entryRow(f, depth) {
+  const b = el('button', 'row' + (f.dir ? ' dir' : ''));
+  const [ic, color] = fileIcon(f);
+  b.style.setProperty('--depth', depth);
+  b.append(twisty(f));
+  const pic = el('span', 'fi');
+  pic.innerHTML = icon(ic);
+  pic.firstChild.style.color = color;
+  b.append(pic);
+  b.append(el('span', 'nm', f.name), el('span', 'meta', f.dir ? '' : `${size(f.size)} · ${ago(f.mtime)}`));
+  if (f.git) b.append(gitMark(f));
+  if (!f.dir) {
+    b.onclick = () => openFile(f.path);
+    return b;
+  }
+  b.setAttribute('aria-expanded', String(expanded.has(f.path)));
+  b.onclick = () => toggleFolder(b, f.path, depth);
+  b.ondblclick = () => go({ d: f.path });
+  return b;
+}
+
+function rowsFor(entries, depth) {
+  return entries.flatMap(f => {
+    const row = entryRow(f, depth);
+    if (!f.dir || !expanded.has(f.path)) return [row];
+    const sub = el('div', 'sub');
+    fillFolder(sub, f.path, depth + 1);
+    return [row, sub];
+  });
+}
+
+const fillFolder = safely(async (box, dir, depth) => {
+  const r = await api('api/ls?dir=' + encodeURIComponent(dir));
+  const empty = el('div', 'row empty-dir', t('Thư mục trống'));
+  empty.style.setProperty('--depth', depth);
+  box.replaceChildren(...(r.entries.length ? rowsFor(r.entries, depth) : [empty]));
+});
+
+function toggleFolder(button, dir, depth) {
+  const open = !expanded.has(dir);
+  button.setAttribute('aria-expanded', String(open));
+  if (!open) {
+    expanded.delete(dir);
+    if (button.nextElementSibling?.classList.contains('sub')) button.nextElementSibling.remove();
+    return;
+  }
+  expanded.add(dir);
+  const sub = el('div', 'sub');
+  button.after(sub);
+  fillFolder(sub, dir, depth + 1);
+}
+
 export const loadFiles = safely(async wanted => {
   const dir = wanted || (await api('api/info')).roots[0];
   if (S.filesDir !== dir) $('f-list').replaceChildren(...skel(7));
@@ -32,25 +100,7 @@ export const loadFiles = safely(async wanted => {
   renderCrumb(r.dir);
   $('f-up').disabled = !r.parent;
   $('f-up').onclick = () => go({ d: r.parent });
-  $('f-list').replaceChildren(
-    ...r.entries.map(f => {
-      const b = el('button', 'row' + (f.dir ? ' dir' : '')),
-        [ic, color] = fileIcon(f);
-      b.innerHTML = icon(ic);
-      b.firstChild.style.color = color;
-      b.append(el('span', 'nm', f.name), el('span', 'meta', f.dir ? '' : `${size(f.size)} · ${ago(f.mtime)}`));
-      if (f.git) {
-        const g = el('span', f.git === '•' ? 'gdot' : 'badge ' + f.git, f.git === '•' ? '' : f.git);
-        g.title =
-          f.git === '•'
-            ? t('Có thay đổi bên trong')
-            : GIT_MARK_LABELS[f.git]?.() || f.git;
-        b.append(g);
-      }
-      b.onclick = () => (f.dir ? go({ d: f.path }) : openFile(f.path));
-      return b;
-    }),
-  );
+  $('f-list').replaceChildren(...rowsFor(r.entries, 0));
   if (!r.entries.length) $('f-list').replaceChildren(el('div', 'empty', t('Thư mục trống')));
 });
 export function setupFiles() {

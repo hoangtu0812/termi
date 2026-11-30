@@ -6,6 +6,13 @@ All notable changes to termi are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed
+- The file browser is a tree: tapping a folder expands it in place, open folders stay open on refresh, and double-clicking a folder still enters it.
+- On wide screens (900 px and up) the Files and Git panels are denser: shorter rows, smaller toolbars and 44 px commit rows, so about half again as many lines fit.
+
+### Fixed
+- The branch picker in the Git panel no longer shrinks to a sliver showing only "." when the toolbar is crowded.
+
 ## [1.16.0] - 2026-11-30
 
 ### Added
