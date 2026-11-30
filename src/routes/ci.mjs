@@ -14,6 +14,12 @@ export function ciRoutes({ paths, ci }) {
       return ci.log(dir, query.get('run'));
     },
 
+    async 'GET /api/ci/steps'(query) {
+      const dir = await paths.need(query.get('dir'));
+      if (!validRunId(query.get('run'))) throw fail(400, 'Lần chạy không hợp lệ');
+      return ci.steps(dir, query.get('run'));
+    },
+
     async 'POST /api/ci/action'(_, body) {
       const dir = await paths.need(body.dir);
       if (!validRunId(body.run) || !validAction(body.action)) throw fail(400, 'Thao tác không hỗ trợ');

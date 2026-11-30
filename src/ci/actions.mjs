@@ -1,6 +1,7 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fail } from '../errors.mjs';
+import { azureSteps, githubSteps } from './steps.mjs';
 
 const execFileAsync = promisify(execFile);
 const CLI_OPTIONS = { timeout: 60_000, maxBuffer: 3e7 };
@@ -56,6 +57,16 @@ export async function runLog(remote, run, exec = execFileAsync) {
     ? await cli(exec, 'gh', ['run', 'view', run.id, '--log-failed', '-R', `${remote.owner}/${remote.repo}`])
     : await azureLog(remote, run, exec);
   return { text: tailLines(text) || '(không có log lỗi)' };
+}
+
+export async function runSteps(remote, run, exec = execFileAsync) {
+  if (remote.provider === 'github') {
+    const repo = `${remote.owner}/${remote.repo}`;
+    const view = JSON.parse(await cli(exec, 'gh', ['run', 'view', run.id, '--json', 'jobs', '-R', repo]));
+    return { jobs: githubSteps(view) };
+  }
+  const timeline = JSON.parse((await cli(exec, 'az', azureInvoke(remote, 'timeline', { buildId: run.id }))) || 'null');
+  return { jobs: azureSteps(timeline || {}) };
 }
 
 function githubArgs(remote, run, action) {

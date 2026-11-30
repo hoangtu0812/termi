@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { failedTasks, runAction, runLog, tailLines, validAction, validRunId } from '../src/ci/actions.mjs';
+import { failedTasks, runAction, runLog, runSteps, tailLines, validAction, validRunId } from '../src/ci/actions.mjs';
+import { stepState } from '../src/ci/steps.mjs';
 
 const github = { provider: 'github', owner: 'o', repo: 'r' };
 const azure = { provider: 'azure', org: 'org', project: 'Proj X', repo: 'r' };
@@ -65,4 +66,46 @@ test('Azure re-run queues the pipeline on the same ref and reads failed task log
 test('CLI errors become 502 with the CLI message', async () => {
   const exec = async () => { throw Object.assign(new Error('x'), { stderr: 'run 5 not found' }); };
   await assert.rejects(runAction(github, { id: '5' }, 'cancel', exec), { status: 502, message: 'run 5 not found' });
+});
+
+test('step states from GitHub and Azure share one vocabulary', () => {
+  assert.equal(stepState('in_progress', null), 'running');
+  assert.equal(stepState('inProgress', null), 'running');
+  assert.equal(stepState('pending', null), 'queued');
+  assert.equal(stepState('completed', 'succeeded'), 'success');
+  assert.equal(stepState('completed', 'skipped'), 'skipped');
+  assert.equal(stepState('completed', 'canceled'), 'cancelled');
+  assert.equal(stepState('completed', 'weird'), 'other');
+});
+
+test('GitHub progress lists jobs and their steps', async () => {
+  const view = { jobs: [{
+    name: 'build', status: 'in_progress', conclusion: '', startedAt: '2026-11-30T01:00:00Z', completedAt: null,
+    steps: [
+      { name: 'checkout', status: 'completed', conclusion: 'success', startedAt: '2026-11-30T01:00:00Z',
+        completedAt: '2026-11-30T01:00:05Z' },
+      { name: 'test', status: 'in_progress', conclusion: '', startedAt: '2026-11-30T01:00:05Z', completedAt: null },
+    ],
+  }] };
+  const { calls, exec } = recorder([JSON.stringify(view)]);
+  const { jobs } = await runSteps(github, { id: '9' }, exec);
+  assert.deepEqual(calls, [['gh', 'run', 'view', '9', '--json', 'jobs', '-R', 'o/r']]);
+  assert.equal(jobs[0].state, 'running');
+  assert.deepEqual(jobs[0].steps.map(step => [step.name, step.state]), [['checkout', 'success'], ['test', 'running']]);
+  assert.equal(jobs[0].steps[0].finishedAt - jobs[0].steps[0].startedAt, 5000);
+});
+
+test('Azure progress groups timeline tasks under their job in order', async () => {
+  const timeline = { records: [
+    { id: 's', type: 'Stage', name: 'Build', state: 'inProgress' },
+    { id: 'j', parentId: 'p', type: 'Job', name: 'Job', state: 'inProgress', order: 1,
+      startTime: '2026-11-30T01:00:00Z' },
+    { id: 't2', parentId: 'j', type: 'Task', name: 'Test', state: 'pending', order: 2 },
+    { id: 't1', parentId: 'j', type: 'Task', name: 'Restore', state: 'completed', result: 'succeeded', order: 1 },
+  ] };
+  const { exec } = recorder([JSON.stringify(timeline)]);
+  const { jobs } = await runSteps(azure, { id: '5' }, exec);
+  assert.deepEqual(jobs.map(job => [job.name, job.state]), [['Job', 'running']]);
+  assert.deepEqual(jobs[0].steps.map(step => [step.name, step.state]), [['Restore', 'success'], ['Test', 'queued']]);
+  assert.deepEqual((await runSteps(azure, { id: '6' }, recorder(['']).exec)).jobs, []);
 });
