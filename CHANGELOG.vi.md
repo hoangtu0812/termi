@@ -8,6 +8,8 @@ Mọi thay đổi đáng chú ý của termi được ghi ở đây. Định d�
 
 ## [Unreleased]
 
+## [1.18.1] - 2026-11-30
+
 ### Sửa
 - Lần chạy Azure đang chờ hoặc đang chạy nay hiện trong Pipelines; trước đây danh sách sắp theo thời điểm kết thúc nên lần chạy chưa xong bị đẩy ra ngoài 40 lần được lấy.
 - Màn Tiến độ hiện cả các job Azure ở stage sau chưa bắt đầu, và bước chưa tới có màu xám thay vì vàng.
