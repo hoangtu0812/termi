@@ -8,6 +8,9 @@ Mọi thay đổi đáng chú ý của termi được ghi ở đây. Định d�
 
 ## [Unreleased]
 
+### Sửa
+- Lần chạy Azure đang chờ hoặc đang chạy nay hiện trong Pipelines; trước đây danh sách sắp theo thời điểm kết thúc nên lần chạy chưa xong bị đẩy ra ngoài 40 lần được lấy.
+
 ## [1.18.0] - 2026-11-30
 
 ### Thêm
