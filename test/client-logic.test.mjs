@@ -10,6 +10,7 @@ import { lineCount } from '../public/js/highlight.mjs';
 import { trackingState } from '../public/js/git.mjs';
 import { fold, matchPalette } from '../public/js/palette.mjs';
 import { contextPercent } from '../public/js/usage.mjs';
+import { watchDisconnect } from '../public/js/reconnect.mjs';
 import {
   activeFilter,
   countByKind,
@@ -220,4 +221,21 @@ test('pipeline run actions follow the run state', async () => {
   assert.deepEqual(runActions({ status: 'completed', result: 'failure' }), ['web', 'rerun', 'log']);
   assert.deepEqual(runActions({ status: 'completed', result: 'success' }), ['web', 'rerun']);
   assert.deepEqual(runActions({ status: 'running', result: null }), ['web', 'cancel']);
+});
+
+test('the terminal is marked down when ttyd shows its reconnect overlay', () => {
+  const changes = [];
+  let observed;
+  const overlay = { style: { borderRadius: '15px' }, textContent: 'Press ⏎ to Reconnect' };
+  const element = { children: [], ownerDocument: { defaultView: { MutationObserver: class {
+    constructor(callback) {
+      observed = callback;
+    }
+    observe() {}
+  } } } };
+  watchDisconnect({ element }, down => changes.push(down));
+  observed();
+  element.children = [overlay];
+  observed();
+  assert.deepEqual(changes, [false, true]);
 });

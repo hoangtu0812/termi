@@ -6,6 +6,9 @@ All notable changes to termi are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Fixed
+- The "Disconnected" overlay now appears when ttyd loses its connection; a typo made the check throw instead.
+
 ## [1.15.0] - 2026-11-27
 
 ### Added

@@ -8,6 +8,9 @@ Mọi thay đổi đáng chú ý của termi được ghi ở đây. Định d�
 
 ## [Unreleased]
 
+### Sửa
+- Lớp phủ "Mất kết nối" nay hiện khi ttyd mất kết nối; trước đó một lỗi gõ nhầm làm bước kiểm tra bị lỗi.
+
 ## [1.15.0] - 2026-11-27
 
 ### Thêm

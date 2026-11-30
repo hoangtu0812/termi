@@ -64,7 +64,7 @@ export function touchScroll(w, term) {
 }
 export function watchDisconnect(term, onChange) {
   const check = () => {
-    const down = [...t.element.children].some(
+    const down = [...term.element.children].some(
       n => n.style?.borderRadius === '15px' && /to Reconnect|Connection Closed/.test(n.textContent),
     );
     onChange(down);
