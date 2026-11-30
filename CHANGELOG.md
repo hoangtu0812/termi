@@ -6,6 +6,9 @@ All notable changes to termi are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- Git: a full-width Graph view (the new Graph button above History) shows one commit per line in columns for branch or tag, graph, message, author, commit and date, with lane-coloured labels, an "Uncommitted changes" line on top, and narrower layouts that drop columns on small screens.
+
 ## [1.19.0] - 2026-11-30
 
 ### Changed

@@ -274,3 +274,18 @@ test('pipeline progress keeps polling only while something is queued or running'
   assert.equal(stillRunning([{ state: 'success' }, { state: 'running' }]), true);
   assert.equal(stillRunning([{ state: 'success' }, { state: 'skipped' }]), false);
 });
+
+test('the uncommitted row is a dashed ring on the HEAD lane', async () => {
+  const { wipSvg, graphWidth } = await import('../public/js/git-graph.mjs');
+  const svg = wipSvg(1, 3, 28);
+  assert.match(svg, /^<svg width="52" height="28"/);
+  assert.match(svg, /<circle cx="26" cy="14" r="5"/);
+  assert.equal(graphWidth(30), graphWidth(10));
+});
+
+test('graph rows show HEAD or a local branch before remotes and tags', async () => {
+  const { shownRefs } = await import('../public/js/git-graph-view.mjs');
+  const refs = ['origin/main', 'tag: v1.0', 'HEAD -> main', 'origin/HEAD'];
+  assert.deepEqual(shownRefs(refs).map(ref => [ref.name, ref.kind]),
+    [['main', 'head'], ['v1.0', 'tag'], ['origin/main', 'rm']]);
+});

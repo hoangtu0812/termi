@@ -106,4 +106,10 @@ export const EN_UI_3 = {
   'Tiến độ': 'Progress',
   'Tiến độ {0}': 'Progress {0}',
   'Chưa có bước nào bắt đầu': 'No step has started yet',
+  '{0} đã stage · {1} chưa stage': '{0} staged · {1} unstaged',
+  'Nhánh / Tag': 'Branch / Tag',
+  'Đồ thị': 'Graph',
+  'Nội dung': 'Message',
+  'Tác giả': 'Author',
+  'Thời gian': 'Date',
 };

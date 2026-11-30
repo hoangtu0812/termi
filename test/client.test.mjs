@@ -48,6 +48,7 @@ const TRUSTED_HTML = [
   /\.insertAdjacentHTML\('afterbegin', icon\(e\.dataset\.i\)\);$/,
   /\.insertAdjacentHTML\('afterbegin', graphSvg\(c, row, width\)\);$/,
   /\.insertAdjacentHTML\('afterbegin', passingLanesSvg\(row, width\)\);$/,
+  /^cell\.innerHTML = svg;$/,
   /(?:t|tpl)\.innerHTML = marked\.parse\(text, \{ gfm: true(, breaks: true)? \}\);$/,
   /\.innerHTML = hljs\.highlight\(/,
   /<body>\$\{(?:t|tpl)\.innerHTML\}/,

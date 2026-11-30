@@ -67,7 +67,7 @@ termi là một web app nhỏ chạy ngay trên Mac của bạn, mở từ đi�
 | 📊 | **Usage** | Chip trên header: hạn mức gói của agent (Claude 5 giờ / 7 ngày, Codex), ngữ cảnh của phiên, CPU / RAM / ổ đĩa; chạm để xem chi tiết và lúc reset. |
 | 🔔 | **Thông báo đẩy** | Web Push (VAPID, không cần dịch vụ trung gian) khi Claude xong việc hoặc đang chờ xác nhận, và khi pipeline của project đang mở chạy xong hoặc lỗi. |
 | 📁 | **Duyệt file** | Icon và màu theo loại file, đánh dấu file/thư mục đang thay đổi theo git; cây thư mục mở ngay tại chỗ (nháy đúp để vào hẳn thư mục), đọc file và ảnh, xem trước Markdown như trên GitHub (kể cả sơ đồ Mermaid), chèn đường dẫn vào prompt; có thể mở thư mục trong VS Code web (xem `docs/GUIDE-v1.1-vscode-web.md`). |
-| 🌳 | **Git** | Cây commit dạng đồ thị (làn màu, đường merge, nhãn branch/tag); stage, bỏ stage, commit, fetch, pull, push, đổi branch; xem diff theo file hoặc theo commit. |
+| 🌳 | **Git** | Cây commit dạng đồ thị (làn màu, đường merge, nhãn branch/tag) ở panel bên và ở màn Đồ thị toàn chiều rộng, mỗi commit một dòng; stage, bỏ stage, commit, fetch, pull, push, đổi branch; xem diff theo file hoặc theo commit. |
 | 🚦 | **Pipelines** | Các lần chạy GitHub Actions và Azure Pipelines của repo đang mở, tự làm mới mỗi 15 giây, thời gian tự đếm và có thời gian chờ hàng đợi; màn Tiến độ liệt kê từng job và bước kèm trạng thái và thời gian, lần chạy lỗi xem được log lỗi. |
 | 📱 | **Responsive** | Máy tính: sidebar và các tab. Điện thoại: thanh tab dưới. Giao diện Tự động / Sáng / Tối (nút ☀ ở đầu sidebar); giữ màn hình sáng khi đang mở app (Screen Wake Lock); cài được như app (PWA). |
 | 🌐 | **Tiếng Việt / English** | Đổi ngôn ngữ giao diện trong Cài đặt → Ngôn ngữ · Language; thông báo đẩy dùng theo ngôn ngữ đã chọn. |
