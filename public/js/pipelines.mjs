@@ -1,7 +1,8 @@
 import { api, safely, toast } from './api.mjs';
 import { $, el, skel } from './dom.mjs';
 import { t } from './i18n.mjs';
-import { groupNodes, pipelineChip, runState, visibleRuns } from './pipelines-view.mjs';
+import { showSteps } from './pipeline-steps.mjs';
+import { groupNodes, pipelineChip, runState, tickLive, visibleRuns } from './pipelines-view.mjs';
 import { loadRepos } from './poll.mjs';
 import { S, cur, go, st } from './state.mjs';
 import { openViewer } from './viewer.mjs';
@@ -9,6 +10,7 @@ import { openViewer } from './viewer.mjs';
 const REFRESH_MS = 15_000;
 const BADGE_REFRESH_MS = 60_000;
 const ACTION_REFRESH_MS = 2000;
+const TICK_MS = 1000;
 
 const ciDir = () => st().g || cur()?.dir || '';
 
@@ -80,6 +82,7 @@ const runHandlers = {
   rerun: runAction('rerun'),
   cancel: runAction('cancel'),
   log: showLog,
+  steps: run => showSteps(S.ci.dir, run),
 };
 
 export function ciBadge(data) {
@@ -130,4 +133,5 @@ export function setupPipelines() {
   setInterval(() => visible() && st().t === 'ci' && loadPipelines(), REFRESH_MS);
   setInterval(() => visible() && refreshBadge(), BADGE_REFRESH_MS);
   setTimeout(refreshBadge, REFRESH_MS / 3);
+  setInterval(() => visible() && tickLive(), TICK_MS);
 }

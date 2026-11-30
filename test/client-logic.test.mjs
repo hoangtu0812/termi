@@ -219,9 +219,9 @@ test('chat tool cards list each changed file once, creation wins', async () => {
 
 test('pipeline run actions follow the run state', async () => {
   const { runActions } = await import('../public/js/pipelines-view.mjs');
-  assert.deepEqual(runActions({ status: 'completed', result: 'failure' }), ['web', 'rerun', 'log']);
-  assert.deepEqual(runActions({ status: 'completed', result: 'success' }), ['web', 'rerun']);
-  assert.deepEqual(runActions({ status: 'running', result: null }), ['web', 'cancel']);
+  assert.deepEqual(runActions({ status: 'completed', result: 'failure' }), ['web', 'steps', 'rerun', 'log']);
+  assert.deepEqual(runActions({ status: 'completed', result: 'success' }), ['web', 'steps', 'rerun']);
+  assert.deepEqual(runActions({ status: 'running', result: null }), ['web', 'steps', 'cancel']);
 });
 
 test('latched Ctrl and Alt turn the next typed character into a terminal key', () => {
@@ -263,4 +263,14 @@ test('the terminal is marked down when ttyd shows its reconnect overlay', () => 
   element.children = [overlay];
   observed();
   assert.deepEqual(changes, [false, true]);
+});
+
+test('pipeline progress keeps polling only while something is queued or running', async () => {
+  const { elapsed } = await import('../public/js/pipelines-view.mjs');
+  const { stillRunning } = await import('../public/js/pipeline-steps.mjs');
+  assert.equal(elapsed(4_500), '5s');
+  assert.equal(elapsed(125_000), '2m 5s');
+  assert.equal(stillRunning([]), true);
+  assert.equal(stillRunning([{ state: 'success' }, { state: 'running' }]), true);
+  assert.equal(stillRunning([{ state: 'success' }, { state: 'skipped' }]), false);
 });

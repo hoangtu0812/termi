@@ -8,6 +8,10 @@ Mọi thay đổi đáng chú ý của termi được ghi ở đây. Định d�
 
 ## [Unreleased]
 
+### Thêm
+- Pipelines: màn Tiến độ cho mọi lần chạy, liệt kê từng job và bước kèm trạng thái và thời gian, tự làm mới mỗi 10 giây khi lần chạy chưa xong.
+- Lần chạy đang chạy hoặc đang chờ có thời gian tự đếm từng giây, lần chạy đã phải chờ hàng đợi hiện thời gian đã chờ.
+
 ## [1.17.0] - 2026-11-30
 
 ### Thay đổi

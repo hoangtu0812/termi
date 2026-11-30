@@ -19,16 +19,54 @@ const SECOND_MS = 1000;
 const MINUTE_S = 60;
 const HOUR_S = 3600;
 
+export function stateBadge(state) {
+  const badge = el('span', `cis ${state}`);
+  badge.innerHTML = icon(STATE_ICONS[state] || 'minus');
+  return badge;
+}
+
 export function runState(run) {
   return run.status === 'completed' ? run.result || 'other' : run.status;
 }
 
-export function duration(run, now = Date.now()) {
-  if (run.startedAt == null) return '';
-  const seconds = Math.max(0, Math.round(((run.finishedAt || now) - run.startedAt) / SECOND_MS));
+const SHOWN_WAIT_MS = 5000;
+
+export function elapsed(ms) {
+  const seconds = Math.max(0, Math.round(ms / SECOND_MS));
   if (seconds < MINUTE_S) return `${seconds}s`;
   if (seconds < HOUR_S) return `${Math.floor(seconds / MINUTE_S)}m ${seconds % MINUTE_S}s`;
   return `${Math.floor(seconds / HOUR_S)}h ${Math.floor((seconds % HOUR_S) / MINUTE_S)}m`;
+}
+
+export function duration(run, now = Date.now()) {
+  if (run.startedAt == null) return '';
+  return elapsed((run.finishedAt || now) - run.startedAt);
+}
+
+export function liveSpan(className, since, template = '{0}') {
+  const span = el('span', className, template.replace('{0}', elapsed(Date.now() - since)));
+  span.dataset.since = since;
+  span.dataset.tpl = template;
+  return span;
+}
+
+export function tickLive(root = document) {
+  for (const span of root.querySelectorAll('[data-since]')) {
+    span.textContent = span.dataset.tpl.replace('{0}', elapsed(Date.now() - Number(span.dataset.since)));
+  }
+}
+
+function timing(run) {
+  if (run.status === 'queued' && run.queuedAt) return liveSpan(null, run.queuedAt, t('chờ {0}'));
+  if (run.status === 'running' && run.startedAt) return liveSpan(null, run.startedAt);
+  return el('span', null, duration(run));
+}
+
+function queueWait(run) {
+  if (!run.queuedAt || !run.startedAt || run.startedAt - run.queuedAt < SHOWN_WAIT_MS) return null;
+  const wait = el('span', 'ciq', t('chờ {0}', elapsed(run.startedAt - run.queuedAt)));
+  wait.title = t('Thời gian chờ trong hàng đợi');
+  return wait;
 }
 
 export function visibleRuns(runs, { pipeline, branch }) {
@@ -43,15 +81,9 @@ function triggerLabel(run) {
   return run.actor;
 }
 
-function stateBadge(state) {
-  const badge = el('span', `cis ${state}`);
-  badge.innerHTML = icon(STATE_ICONS[state] || 'minus');
-  return badge;
-}
-
 export function runActions(run) {
   const state = runState(run);
-  const actions = ['web'];
+  const actions = ['web', 'steps'];
   if (run.status === 'completed') actions.push('rerun');
   else actions.push('cancel');
   if (state === 'failure') actions.push('log');
@@ -63,8 +95,9 @@ const ACTION_LABELS = {
   rerun: () => t('Chạy lại'),
   cancel: () => t('Huỷ'),
   log: () => t('Log lỗi'),
+  steps: () => t('Tiến độ'),
 };
-const ACTION_ICONS = { web: 'send', rerun: 'refresh', cancel: 'x', log: 'doc' };
+const ACTION_ICONS = { web: 'send', rerun: 'refresh', cancel: 'x', log: 'doc', steps: 'list' };
 
 function actionBar(run, handlers) {
   const bar = el('div', 'ciacts');
@@ -94,9 +127,11 @@ function runRow(run, handlers) {
   meta.append(el('span', 'cip', run.pipeline), el('span', null, triggerLabel(run)));
   if (run.branch) meta.append(el('span', 'cibr', run.branch));
   if (run.sha && run.sha !== run.title) meta.append(el('span', 'cisha', run.sha));
+  const wait = queueWait(run);
+  if (wait) meta.append(wait);
   body.append(meta);
   const when = el('div', 'ciw');
-  when.append(el('span', null, ago(run.finishedAt || run.startedAt || run.queuedAt)), el('span', null, duration(run)));
+  when.append(el('span', null, ago(run.finishedAt || run.startedAt || run.queuedAt)), timing(run));
   row.append(stateBadge(runState(run)), body, when);
   return wrap;
 }

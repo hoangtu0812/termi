@@ -100,4 +100,9 @@ export const EN_UI_3 = {
   'Mở thư mục của phiên trong VS Code': "Open the session's folder in VS Code",
   'VS Code web': 'VS Code web',
   'Hiện thêm hàng phím ký hiệu': 'Show the symbol key row',
+  'chờ {0}': 'queued {0}',
+  'Thời gian chờ trong hàng đợi': 'Time spent waiting in the queue',
+  'Tiến độ': 'Progress',
+  'Tiến độ {0}': 'Progress {0}',
+  'Chưa có bước nào bắt đầu': 'No step has started yet',
 };

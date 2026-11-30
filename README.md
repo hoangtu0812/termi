@@ -68,6 +68,7 @@ termi is a small web app that runs on your own Mac and is opened from your phone
 | 🔔 | **Push notifications** | Web Push (VAPID, no third-party service) when Claude finishes or is waiting for confirmation, and when a pipeline of an open project succeeds or fails. |
 | 📁 | **File browser** | Icons and colors by file type, git change markers on files and folders; a folder tree that expands in place (double-click to enter a folder), read files and images, GitHub-style Markdown preview (including Mermaid diagrams), insert paths into the prompt; optionally open the folder in VS Code web (see `docs/GUIDE-v1.1-vscode-web.md`). |
 | 🌳 | **Git** | Commit graph (colored lanes, merge lines, branch/tag labels); stage, unstage, commit, fetch, pull, push, switch branch; diffs per file or per commit. |
+| 🚦 | **Pipelines** | GitHub Actions and Azure Pipelines runs of the open repo, refreshed every 15 s with live timers and queue wait; a Progress view lists each job and step with its state and time, and failed runs show the failing log. |
 | 📱 | **Responsive** | Desktop: sidebar and tabs. Phone: bottom tab bar. Auto / Light / Dark theme (☀ button at the top of the sidebar); keeps the screen awake while the app is open (Screen Wake Lock); installable as an app (PWA). |
 | 🌐 | **Vietnamese / English** | Switch the interface language in Settings → Ngôn ngữ · Language; push notifications follow the choice. |
 
