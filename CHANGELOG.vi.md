@@ -8,6 +8,8 @@ Mọi thay đổi đáng chú ý của termi được ghi ở đây. Định d�
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-11-30
+
 ### Thêm
 - Màn Đồ thị Git: cây nhánh (bấm vào nhánh để nhảy tới commit của nó), tìm commit, lọc theo nhánh, các nút Fetch/Pull/Push/Stash, và trên màn hình rộng có khung chi tiết hiện file và diff của commit ngay cạnh danh sách; màn này nhớ commit đang chọn và vị trí cuộn.
 - Git: chuột phải hoặc giữ lâu một commit để tạo nhánh từ commit đó, chép mã, mở diff trong tab mới hoặc chuyển sang nhánh của nó; nút + tạo nhánh mới từ HEAD.
