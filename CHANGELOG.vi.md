@@ -8,6 +8,12 @@ Mọi thay đổi đáng chú ý của termi được ghi ở đây. Định d�
 
 ## [Unreleased]
 
+### Thêm
+- Hàng phím của terminal có Ctrl và Alt áp dụng cho phím gõ kế tiếp (Ctrl+R, Ctrl+W, Alt+B…), và nút `#+=` hiện thêm hàng ký hiệu khó gõ trên bàn phím điện thoại cùng Home, End, Del.
+
+### Thay đổi
+- Giữ phím mũi tên hoặc Del để lặp; hàng phím gõ thẳng vào terminal thay vì qua máy chủ nên phím tới nhanh hơn và bàn phím điện thoại không bị đóng.
+
 ### Sửa
 - Lớp phủ "Mất kết nối" nay hiện khi ttyd mất kết nối; trước đó một lỗi gõ nhầm làm bước kiểm tra bị lỗi.
 

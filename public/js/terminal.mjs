@@ -1,5 +1,6 @@
 import { api, base, toast } from './api.mjs';
 import { setTerm } from './conn.mjs';
+import { installModifiers } from './key-mods.mjs';
 import { $, wide } from './dom.mjs';
 import { paletteKey } from './palette.mjs';
 import { markDown, resetRetryDelay, touchScroll, watchDisconnect } from './reconnect.mjs';
@@ -146,6 +147,7 @@ function markEntryDown(entry, down) {
 
 function attachTerminal(w, t, entry) {
   entry.term = t;
+  installModifiers(t);
   setTimeout(() => {
     if (!entry.down) resetRetryDelay();
   }, STABLE_CONNECTION_MS);

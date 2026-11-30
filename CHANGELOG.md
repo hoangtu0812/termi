@@ -6,6 +6,12 @@ All notable changes to termi are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- The terminal key row has Ctrl and Alt keys that apply to the next key you type (Ctrl+R, Ctrl+W, Alt+B…), and a `#+=` button that shows a second row with symbols that are awkward on phone keyboards plus Home, End and Del.
+
+### Changed
+- Arrow keys and Del repeat while held, and the key row types straight into the terminal instead of going through the server, so keys arrive faster and the phone keyboard stays open.
+
 ### Fixed
 - The "Disconnected" overlay now appears when ttyd loses its connection; a typo made the check throw instead.
 

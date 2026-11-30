@@ -54,4 +54,4 @@
   #top .title b { font-size:14px; }
   .seg button { padding:5px 10px; font-size:13px; }
 }
-@media (hover: hover) and (pointer: fine) { #keys { display:none; } }
+@media (hover: hover) and (pointer: fine) { #keys, #keys2 { display:none; } }

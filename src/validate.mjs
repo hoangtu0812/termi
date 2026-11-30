@@ -10,6 +10,7 @@ const CLOCK_TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 const MAX_GIT_PATH_LENGTH = 4096;
 const NAMED_KEYS = [
   'Escape', 'C-c', 'C-d', 'Tab', 'BTab', 'Up', 'Down', 'Left', 'Right', 'Enter', 'PageUp', 'PageDown',
+  'Home', 'End', 'DC',
 ];
 const MENU_NUMBER_KEYS = [...'123456789'];
 const ALLOWED_KEYS = new Set([...NAMED_KEYS, ...MENU_NUMBER_KEYS]);
