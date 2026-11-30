@@ -59,6 +59,7 @@ export const EN_UI_3 = {
   'Repo này không dùng GitHub hoặc Azure DevOps': 'This repository is not on GitHub or Azure DevOps',
   '{0} phiên đang chạy': '{0} sessions running',
   'Tiếp tục': 'Continue',
+  'Chàm': 'Indigo',
   'Cam': 'Orange',
   'Tím': 'Violet',
   'Xanh dương': 'Blue',

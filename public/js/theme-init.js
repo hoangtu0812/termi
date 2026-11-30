@@ -15,7 +15,7 @@
   } catch {
     accent = null;
   }
-  document.documentElement.dataset.accent = ['violet', 'blue', 'green'].includes(accent) ? accent : 'orange';
+  document.documentElement.dataset.accent = ['orange', 'violet', 'blue', 'green'].includes(accent) ? accent : 'indigo';
   let lang = null;
   try {
     lang = localStorage.getItem('termi-lang');

@@ -2,7 +2,7 @@ dialog {
   background:var(--panel);
   color:var(--fg);
   border:1px solid var(--line2);
-  border-radius:16px;
+  border-radius:8px;
   padding:0;
   width:min(94vw,460px);
   max-height:85dvh;
@@ -14,7 +14,7 @@ dialog label { display:flex; flex-direction:column; gap:6px; font-size:13px; col
 dialog input:not([type=checkbox]), dialog select {
   height:42px;
   padding:0 12px;
-  border-radius:10px;
+  border-radius:6px;
   border:1px solid var(--line2);
   background:var(--card);
   color:var(--fg);
@@ -36,7 +36,7 @@ dialog .flabel {
   align-items:center;
   height:38px;
   padding:0 14px 0 8px;
-  border-radius:10px;
+  border-radius:6px;
   border:1px solid var(--line2);
   background:var(--card);
   color:var(--dim);
@@ -45,7 +45,7 @@ dialog .flabel {
 }
 .agc .av.sm { margin-right:8px; vertical-align:0; }
 .agc.on { border-color:var(--acc); background:var(--acc-soft); color:var(--fg); box-shadow:0 0 0 1px var(--acc) inset; }
-.picker { border:1px solid var(--line2); border-radius:10px; overflow:hidden; background:var(--card); }
+.picker { border:1px solid var(--line2); border-radius:6px; overflow:hidden; background:var(--card); }
 .pk-bar { display:flex; align-items:center; gap:4px; padding:2px 8px 2px 2px; border-bottom:1px solid var(--line); }
 #pk-list { max-height:min(30dvh,260px); overflow:auto; }
 #pk-list .row { min-height:42px; padding:8px 12px; font-size:14px; }
@@ -112,7 +112,7 @@ dialog.sheet[open] { display:flex; flex-direction:column; }
   align-self:start;
   width:34px;
   height:34px;
-  border-radius:10px;
+  border-radius:6px;
   display:grid;
   place-items:center;
   background:color-mix(in srgb, currentColor 14%, transparent);
@@ -135,7 +135,7 @@ dialog.sheet[open] { display:flex; flex-direction:column; }
   gap:2px;
   text-align:left;
   padding:10px 12px;
-  border-radius:12px;
+  border-radius:6px;
   border:1px solid var(--line2);
   background:var(--card);
 }
@@ -151,7 +151,7 @@ dialog.sheet[open] { display:flex; flex-direction:column; }
   background:var(--fg);
   color:var(--bg);
   padding:10px 16px;
-  border-radius:12px;
+  border-radius:6px;
   font-size:14px;
   max-width:min(92vw,520px);
   z-index:20;

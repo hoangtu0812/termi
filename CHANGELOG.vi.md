@@ -8,6 +8,9 @@ Mọi thay đổi đáng chú ý của termi được ghi ở đây. Định d�
 
 ## [Unreleased]
 
+### Thay đổi
+- Giao diện mới kiểu IDE: tông xám trung tính (zinc) ở cả theme tối và sáng, màu nhấn mặc định là chàm (vẫn chọn lại được màu cam trong Cài đặt), góc bo nhỏ hơn, nút và chữ nhỏ hơn, nút phẳng trên thanh công cụ của panel bên, chip vuông tô màu nhấn khi chọn, đồ thị git nhiều màu tươi hơn và hàng pipeline gọn hơn.
+
 ## [1.18.1] - 2026-11-30
 
 ### Sửa

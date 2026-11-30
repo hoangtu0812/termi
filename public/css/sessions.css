@@ -5,7 +5,7 @@
   width:100%;
   height:38px;
   padding:0 12px;
-  border-radius:10px;
+  border-radius:6px;
   border:1px solid var(--line2);
   background:var(--card);
   color:var(--fg);
@@ -39,7 +39,7 @@
 .welcome img {
   width:52px;
   height:52px;
-  border-radius:14px;
+  border-radius:8px;
   box-shadow:0 10px 30px -10px color-mix(in srgb, var(--acc) 60%, transparent);
 }
 .welcome h2 { margin:6px 0 0; font-size:24px; font-weight:600; letter-spacing:-.02em; }
@@ -75,7 +75,7 @@
   min-height:30px;
   padding:4px 8px;
   border:0;
-  border-radius:8px;
+  border-radius:6px;
   background:var(--hover);
   color:var(--dim);
   font-size:12.5px;
@@ -130,7 +130,7 @@
   height:36px;
   padding:0 6px;
   border:0;
-  border-radius:8px;
+  border-radius:6px;
   background:transparent;
   color:var(--dim);
   font-size:13px;
@@ -166,7 +166,7 @@
   width:100%;
   padding:7px 8px 7px 26px;
   border:0;
-  border-radius:10px;
+  border-radius:6px;
   background:transparent;
   text-align:left;
 }
@@ -229,7 +229,7 @@
   flex:none;
   width:40px;
   height:40px;
-  border-radius:12px;
+  border-radius:6px;
   display:grid;
   place-items:center;
   background:var(--hover);

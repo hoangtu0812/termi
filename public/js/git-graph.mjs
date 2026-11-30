@@ -2,7 +2,7 @@ import { openDiff } from './diff.mjs';
 import { ago, el } from './dom.mjs';
 
 const HEAD_RING = ' stroke="var(--bg)" stroke-width="2"';
-const LANE_COLORS = ['#e07a55', '#4fbf7f', '#6aa7ff', '#e8b339', '#c678dd', '#56b6c2', '#ef6b73', '#98c379'];
+const LANE_COLORS = ['#818cf8', '#34d399', '#f472b6', '#fbbf24', '#38bdf8', '#fb923c', '#a78bfa', '#2dd4bf'];
 const LW = 14;
 const PAD = 12;
 const TALL_ROW_HEIGHT = 56;

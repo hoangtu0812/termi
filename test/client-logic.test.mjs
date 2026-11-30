@@ -61,7 +61,7 @@ test('commit graph rows are drawn from numbers only', () => {
   const svg = graphSvg(commit, { col: 1, seg: [[0, 0, 0, 2], [1, 1, 1, 2]] }, 2);
   assert.match(svg, /^<svg width="38" height="56" viewBox="0 0 38 56" aria-hidden="true">/);
   assert.equal((svg.match(/<path /g) || []).length, 2);
-  assert.match(svg, /<circle cx="26" cy="28" r="6" fill="#4fbf7f" stroke="var\(--bg\)" stroke-width="2"\/>/);
+  assert.match(svg, /<circle cx="26" cy="28" r="6" fill="#34d399" stroke="var\(--bg\)" stroke-width="2"\/>/);
   const merge = graphSvg({ refs: [], p: ['a', 'b'] }, { col: 0, seg: [] }, 30);
   assert.match(merge, /width="150"/);
   assert.match(merge, /r="5" fill="var\(--bg\)"/);

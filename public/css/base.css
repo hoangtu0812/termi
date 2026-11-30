@@ -1,24 +1,26 @@
 :root {
-  --bg:#0d0e11; --panel:#121318; --card:#17191f; --hover:#1f2128; --line:#22252d; --line2:#2d313b;
-  --fg:#ecedf0; --dim:#8b909c; --faint:#585d69;
-  --acc:#e07a55; --acc-soft:#e07a5522; --ok:#4fbf7f; --ok-soft:#4fbf7f22; --warn:#e8b339; --warn-soft:#e8b33922;
-  --add:#4fbf7f; --del:#ef6b73; --blue:#6aa7ff;
-  --r:10px; --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --bg:#09090b; --panel:#0c0c0f; --card:#121215; --hover:#1a1a1e; --line:#1f1f23; --line2:#2a2a30;
+  --fg:#e4e4e7; --dim:#a1a1aa; --faint:#63636d;
+  --acc:#6d6ff5; --acc-soft:#6d6ff522; --ok:#34d399; --ok-soft:#34d3991f; --warn:#fbbf24; --warn-soft:#fbbf241f;
+  --add:#34d399; --del:#f87171; --blue:#60a5fa;
+  --r:6px; --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --sans:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  --shadow:0 1px 0 #ffffff08 inset, 0 8px 24px -12px #000a;
+  --shadow:0 1px 0 #ffffff06 inset, 0 10px 30px -12px #000c;
 }
-:root[data-theme=light] { --bg:#f7f7f8; --panel:#ffffff; --card:#ffffff; --hover:#f0f1f3; --line:#e8e9ec;
-  --line2:#dcdee3; --shadow:0 1px 2px #0000000d, 0 8px 24px -14px #0003;
-  --fg:#171a21; --dim:#5f6675; --faint:#9aa1ae; --acc:#c95f3a; --acc-soft:#c95f3a1a; --ok:#1f9d5c; --ok-soft:#1f9d5c1a;
-  --warn:#b7810c; --warn-soft:#b7810c1a; --add:#1f9d5c; --del:#d33f49; --blue:#2f6fdf; color-scheme:light; }
+:root[data-theme=light] { --bg:#fafafa; --panel:#ffffff; --card:#ffffff; --hover:#f4f4f5; --line:#e4e4e7;
+  --line2:#d4d4d8; --shadow:0 1px 2px #0000000d, 0 8px 24px -14px #0003;
+  --fg:#18181b; --dim:#52525b; --faint:#a1a1aa; --acc:#4f46e5; --acc-soft:#4f46e51a; --ok:#059669; --ok-soft:#0596691a;
+  --warn:#b45309; --warn-soft:#b453091a; --add:#059669; --del:#dc2626; --blue:#2563eb; color-scheme:light; }
 :root[data-theme=dark] { color-scheme:dark; }
 :root[data-theme=slate] {
   --bg:#090d16; --panel:#0e1421; --card:#131a29; --hover:#1a2335; --line:#1c2537; --line2:#28334a;
   --fg:#e6eaf2; --dim:#8b95a9; --faint:#566177; color-scheme:dark;
 }
-:root[data-accent=violet] { --acc:#8b5cf6; --acc-soft:#8b5cf622; }
-:root[data-accent=blue] { --acc:#3b82f6; --acc-soft:#3b82f622; }
-:root[data-accent=green] { --acc:#22c55e; --acc-soft:#22c55e22; }
+:root[data-accent=orange] { --acc:#e07a55; --acc-soft:#e07a5522; }
+:root[data-accent=violet] { --acc:#a78bfa; --acc-soft:#a78bfa22; }
+:root[data-accent=blue] { --acc:#60a5fa; --acc-soft:#60a5fa22; }
+:root[data-accent=green] { --acc:#34d399; --acc-soft:#34d39922; }
+:root[data-theme=light][data-accent=orange] { --acc:#c95f3a; --acc-soft:#c95f3a1a; }
 :root[data-theme=light][data-accent=violet] { --acc:#7c3aed; --acc-soft:#7c3aed1a; }
 :root[data-theme=light][data-accent=blue] { --acc:#2563eb; --acc-soft:#2563eb1a; }
 :root[data-theme=light][data-accent=green] { --acc:#16a34a; --acc-soft:#16a34a1a; }
@@ -28,7 +30,7 @@ html,body {
   height:100%;
   background:var(--bg);
   color:var(--fg);
-  font:14.5px/1.5 var(--sans);
+  font:14px/1.5 var(--sans);
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
   font-feature-settings:"ss01","cv11";
@@ -87,13 +89,13 @@ svg.i {
   border-bottom:1px solid var(--line);
 }
 .brand { display:flex; align-items:center; gap:8px; font-weight:700; font-size:16px; flex:1; letter-spacing:-.01em; }
-.brand img { width:26px; height:26px; border-radius:7px; }
+.brand img { width:26px; height:26px; border-radius:6px; }
 .ibtn {
   display:inline-grid;
   place-items:center;
-  width:36px;
-  height:36px;
-  border-radius:10px;
+  width:32px;
+  height:32px;
+  border-radius:6px;
   border:0;
   background:transparent;
   color:var(--dim);
@@ -104,12 +106,12 @@ svg.i {
   align-items:center;
   justify-content:center;
   gap:6px;
-  height:38px;
-  padding:0 14px;
-  border-radius:10px;
+  height:34px;
+  padding:0 12px;
+  border-radius:6px;
   border:1px solid var(--line2);
   background:var(--card);
-  font-size:14px;
+  font-size:13.5px;
   font-weight:500;
   white-space:nowrap;
 }
@@ -117,7 +119,7 @@ svg.i {
   background:var(--acc);
   border-color:var(--acc);
   color:#fff;
-  box-shadow:0 1px 0 #ffffff26 inset, 0 1px 2px #0004;
+  box-shadow:0 1px 0 #ffffff1f inset;
 }
 @media (hover: hover) {
   .btn:hover { border-color:var(--faint);
@@ -126,6 +128,6 @@ svg.i {
   color:var(--fg);
   };
 }
-.btn.sm { height:32px; padding:0 10px; font-size:13px; }
+.btn.sm { height:28px; padding:0 9px; font-size:12.5px; }
 .btn:disabled { opacity:.5; cursor:default; }
 .btn.danger { color:var(--del); }

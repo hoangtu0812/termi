@@ -19,20 +19,20 @@ export const loadMarked = () =>
   }));
 const MD_CSS = `:root{
   color-scheme:light;
-  --bg:#f6f7f9;
-  --fg:#171a21;
-  --dim:#5f6675;
-  --line:#e4e7ec;
-  --code:#eceef2;
-  --acc:#c95f3a}
+  --bg:#fafafa;
+  --fg:#18181b;
+  --dim:#52525b;
+  --line:#e4e4e7;
+  --code:#f0f0f2;
+  --acc:#4f46e5}
 :root[data-theme=dark]{
   color-scheme:dark;
-  --bg:#111318;
-  --fg:#e8eaee;
-  --dim:#8d94a3;
-  --line:#2a2f3a;
-  --code:#1d2129;
-  --acc:#e07a55}
+  --bg:#09090b;
+  --fg:#e4e4e7;
+  --dim:#a1a1aa;
+  --line:#27272a;
+  --code:#18181b;
+  --acc:#818cf8}
 body{
   margin:0;
   padding:16px 18px 56px;
