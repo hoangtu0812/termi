@@ -1,4 +1,5 @@
 import { api, safely } from './api.mjs';
+import { askText, sessionNameProblem } from './ask-dialog.mjs';
 import { bubble, toolsCard } from './chat.mjs';
 import { agentName, ago, el, short } from './dom.mjs';
 import { poll } from './poll.mjs';
@@ -13,7 +14,8 @@ const sessionNameFor = cwd => (cwd.split('/').pop() || 'claude')
   .slice(0, MAX_SESSION_NAME) || 'claude';
 
 export const resumeConversation = safely(async ({ id, agent, cwd }) => {
-  const name = prompt(t('Tên phiên mới để mở lại hội thoại:'), sessionNameFor(cwd));
+  const title = t('Tên phiên mới để mở lại hội thoại:');
+  const name = await askText({ title, value: sessionNameFor(cwd), okLabel: t('Mở lại'), check: sessionNameProblem });
   if (!name) return false;
   await api('api/sessions', { name, dir: cwd, agent, resume: id });
   await poll();

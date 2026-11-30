@@ -24,6 +24,8 @@ import { createRepoFinder } from './repos.mjs';
 import { createCi } from './ci/index.mjs';
 import { ciRoutes } from './routes/ci.mjs';
 import { fileOpRoutes } from './routes/file-ops.mjs';
+import { createTrash } from './trash.mjs';
+import { scriptRoutes } from './routes/scripts.mjs';
 import { fileRoutes } from './routes/files.mjs';
 import { gitRoutes } from './routes/git.mjs';
 import { notifyRoutes } from './routes/notify.mjs';
@@ -78,6 +80,7 @@ export async function init(config) {
     runMarker: createRunMarker(store),
     config, paths, uploadDir, store, agents, sessions, machines, pusher, prefs, watcher, statics,
     home: config.home,
+    trash: createTrash({ home: config.home }),
     history: createHistory(agents),
     repos: createRepoFinder(paths.roots),
     snapshots: createSnapshots({ store, sessions }),
@@ -89,7 +92,7 @@ export async function init(config) {
 
 const ROUTE_TABLES = [
   sessionRoutes, terminalRoutes, projectRoutes, fileRoutes, gitRoutes, notifyRoutes, usageRoutes, settingsRoutes,
-  ciRoutes, fileOpRoutes,
+  ciRoutes, fileOpRoutes, scriptRoutes,
 ];
 
 function createServer(context) {

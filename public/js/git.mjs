@@ -1,4 +1,5 @@
 import { api, autosize, safely, toast } from './api.mjs';
+import { askText, branchNameProblem } from './ask-dialog.mjs';
 import { openDiff } from './diff.mjs';
 import { $, el, ltr, skel, wide } from './dom.mjs';
 import { openGraphView, refreshGraphView } from './git-graph-view.mjs';
@@ -129,10 +130,11 @@ function showCommitBox(hasStaged) {
   $('g-msg').placeholder = amend ? t('Để trống để giữ nội dung cũ…') : t('Nội dung commit…');
 }
 
-function newBranch(rev) {
-  const name = prompt(rev ? t('Tên nhánh mới từ commit {0}:', rev.slice(0, 7)) : t('Tên nhánh mới:'));
-  if (name?.trim()) gitOp('branch', { branch: name.trim(), ...(rev ? { rev } : {}) });
-}
+const newBranch = safely(async rev => {
+  const title = rev ? t('Tên nhánh mới từ commit {0}:', rev.slice(0, 7)) : t('Tên nhánh mới:');
+  const name = await askText({ title, okLabel: t('Tạo nhánh'), check: branchNameProblem });
+  if (name) await gitOp('branch', { branch: name, ...(rev ? { rev } : {}) });
+});
 
 function showGitError(message) {
   $('g-changes').replaceChildren(el('div', 'empty', message));

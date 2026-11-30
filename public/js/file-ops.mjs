@@ -1,5 +1,6 @@
 import { api, base, safely, toast } from './api.mjs';
 import { openActions } from './action-menu.mjs';
+import { askText, fileNameProblem } from './ask-dialog.mjs';
 import { $ } from './dom.mjs';
 import { S } from './state.mjs';
 import { t } from './i18n.mjs';
@@ -31,24 +32,24 @@ const uploadAll = reload => safely(async files => {
 });
 
 const makeFolder = reload => safely(async () => {
-  const name = prompt(t('Tên thư mục mới:'))?.trim();
+  const name = await askText({ title: t('Tên thư mục mới'), okLabel: t('Tạo'), check: fileNameProblem });
   if (!name) return;
   await api('api/fs/mkdir', { dir: S.filesDir, name });
   await reload();
 });
 
 const renameEntry = safely(async (file, reload) => {
-  const name = prompt(t('Đổi tên "{0}" thành:', file.name), file.name)?.trim();
+  const title = t('Đổi tên "{0}" thành:', file.name);
+  const name = await askText({ title, value: file.name, okLabel: t('Đổi tên'), check: fileNameProblem });
   if (!name || name === file.name) return;
   await api('api/fs/rename', { path: file.path, name });
   await reload();
 });
 
 const deleteEntry = safely(async (file, reload) => {
-  const question = file.dir ? t('Xoá thư mục "{0}" và mọi thứ bên trong?', file.name) : t('Xoá file "{0}"?', file.name);
-  if (!confirm(`${question}\n${t('Không lấy lại được.')}`)) return;
+  if (!confirm(t('Chuyển "{0}" vào Thùng rác?', file.name))) return;
   await api('api/fs/delete', { path: file.path });
-  toast(t('Đã xoá {0}', file.name));
+  toast(t('Đã chuyển {0} vào Thùng rác', file.name));
   await reload();
 });
 

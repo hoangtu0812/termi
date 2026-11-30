@@ -1,4 +1,5 @@
 import { api, safely } from './api.mjs';
+import { askText, sessionNameProblem } from './ask-dialog.mjs';
 import { el, wide } from './dom.mjs';
 import { icon } from './icons.mjs';
 import { poll } from './poll.mjs';
@@ -8,7 +9,8 @@ import { t } from './i18n.mjs';
 const KILL_VIBRATION_MS = 20;
 
 export async function renameSession(name) {
-  const to = prompt(t('Tên mới (chữ, số, - và _):'), name);
+  const title = t('Đổi tên phiên');
+  const to = await askText({ title, value: name, okLabel: t('Đổi tên'), check: sessionNameProblem });
   if (!to || to === name) return;
   await api('api/sessions/rename', { name, to });
   await poll();

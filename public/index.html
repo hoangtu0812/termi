@@ -96,7 +96,6 @@
 
       <div class="pane" id="p-chat" hidden><div class="scroll chat" id="chat-list"></div></div>
 
-
       <div class="pane" id="p-files" hidden>
         <div class="toolbar">
           <button class="ibtn" id="f-up" aria-label="Lên thư mục cha" data-i="up"></button>
@@ -268,7 +267,6 @@
     <div class="acts"><button class="btn" value="cancel">Đóng</button></div>
   </form>
 </dialog>
-
 <dialog id="d-menu">
   <form method="dialog" class="menu">
     <h3 id="m-title"></h3>
@@ -279,7 +277,15 @@
     <button class="btn" value="cancel">Huỷ</button>
   </form>
 </dialog>
-
+<dialog id="d-ask">
+  <form method="dialog">
+    <h3 id="ask-title"></h3>
+    <input id="ask-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="ask-title">
+    <small class="ask-err" id="ask-err" role="alert"></small>
+    <div class="acts"><button class="btn" type="button" id="ask-cancel">Huỷ</button><button class="btn pri" value="ok"
+      id="ask-ok">OK</button></div>
+  </form>
+</dialog>
 <dialog id="d-acts">
   <form method="dialog" class="menu">
     <h3 id="acts-title"></h3>
@@ -287,7 +293,6 @@
     <button class="btn" value="cancel">Huỷ</button>
   </form>
 </dialog>
-
 <div id="toast" hidden></div>
 <script type="module" src="js/main.mjs"></script>
 </body>

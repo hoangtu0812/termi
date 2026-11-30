@@ -29,3 +29,15 @@ test('a repo without commits shows its branch name', async () => {
   assert.equal(branchName('No commits yet on main'), 'main');
   assert.equal(branchName('main...origin/main [ahead 1]'), 'main');
 });
+
+test('name checks in the input dialog match the server rules', async () => {
+  const { branchNameProblem, fileNameProblem, sessionNameProblem } = await import('../public/js/ask-dialog.mjs');
+  for (const ok of ['feat/login', 'fix-1.2', 'v2_x']) assert.equal(branchNameProblem(ok), '', ok);
+  for (const bad of ['-x', 'a..b', 'a b', 'tên', 'a//b', 'a/', 'a.lock']) {
+    assert.notEqual(branchNameProblem(bad), '', bad);
+  }
+  for (const ok of ['báo cáo.md', '.env']) assert.equal(fileNameProblem(ok), '', ok);
+  for (const bad of ['a/b', 'a\\b', '.', '..']) assert.notEqual(fileNameProblem(bad), '', bad);
+  assert.equal(sessionNameProblem('run-app_2'), '');
+  assert.notEqual(sessionNameProblem('có dấu'), '');
+});
