@@ -6,6 +6,8 @@ All notable changes to termi are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [1.21.1] - 2026-11-30
+
 ### Fixed
 - Git panel: tapping an untracked folder (such as `backup/`) opens it in Files instead of failing with "path is invalid or outside TERMI_ROOTS"; a repo without commits shows its branch name instead of "No commits yet on …".
 
