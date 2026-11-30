@@ -99,4 +99,5 @@ export const EN_UI_3 = {
   'Mở thư mục này trong VS Code': 'Open this folder in VS Code',
   'Mở thư mục của phiên trong VS Code': "Open the session's folder in VS Code",
   'VS Code web': 'VS Code web',
+  'Hiện thêm hàng phím ký hiệu': 'Show the symbol key row',
 };

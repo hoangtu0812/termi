@@ -10,6 +10,8 @@ import { lineCount } from '../public/js/highlight.mjs';
 import { trackingState } from '../public/js/git.mjs';
 import { fold, matchPalette } from '../public/js/palette.mjs';
 import { contextPercent } from '../public/js/usage.mjs';
+import { watchDisconnect } from '../public/js/reconnect.mjs';
+import { installModifiers, modifyKey, modOn, toggleMod } from '../public/js/key-mods.mjs';
 import {
   activeFilter,
   countByKind,
@@ -220,4 +222,45 @@ test('pipeline run actions follow the run state', async () => {
   assert.deepEqual(runActions({ status: 'completed', result: 'failure' }), ['web', 'rerun', 'log']);
   assert.deepEqual(runActions({ status: 'completed', result: 'success' }), ['web', 'rerun']);
   assert.deepEqual(runActions({ status: 'running', result: null }), ['web', 'cancel']);
+});
+
+test('latched Ctrl and Alt turn the next typed character into a terminal key', () => {
+  assert.equal(modifyKey('r', { ctrl: true }), '\x12');
+  assert.equal(modifyKey('C', { ctrl: true }), '\x03');
+  assert.equal(modifyKey('[', { ctrl: true }), '\x1b');
+  assert.equal(modifyKey('1', { ctrl: true }), '1');
+  assert.equal(modifyKey('b', { alt: true }), '\x1bb');
+  assert.equal(modifyKey('w', { ctrl: true, alt: true }), '\x1b\x17');
+  assert.equal(modifyKey('\x1b[A', { ctrl: true }), '\x1b[A');
+  assert.equal(modifyKey('x', {}), 'x');
+});
+
+test('a latched modifier applies once to typed input only', () => {
+  const sent = [];
+  const term = { _core: { coreService: { triggerDataEvent: (data, user) => sent.push([data, user]) } } };
+  installModifiers(term);
+  installModifiers(term);
+  toggleMod('ctrl');
+  term._core.coreService.triggerDataEvent('\x1b[I', false);
+  term._core.coreService.triggerDataEvent('l', true);
+  term._core.coreService.triggerDataEvent('l', true);
+  assert.deepEqual(sent, [['\x1b[I', false], ['\x0c', true], ['l', true]]);
+  assert.equal(modOn('ctrl'), false);
+});
+
+test('the terminal is marked down when ttyd shows its reconnect overlay', () => {
+  const changes = [];
+  let observed;
+  const overlay = { style: { borderRadius: '15px' }, textContent: 'Press ⏎ to Reconnect' };
+  const element = { children: [], ownerDocument: { defaultView: { MutationObserver: class {
+    constructor(callback) {
+      observed = callback;
+    }
+    observe() {}
+  } } } };
+  watchDisconnect({ element }, down => changes.push(down));
+  observed();
+  element.children = [overlay];
+  observed();
+  assert.deepEqual(changes, [false, true]);
 });
