@@ -8,6 +8,13 @@ Mọi thay đổi đáng chú ý của termi được ghi ở đây. Định d�
 
 ## [Unreleased]
 
+### Thêm
+- Lệnh của project: bảng Thao tác nhanh và bảng lệnh liệt kê các script trong `package.json` (npm, pnpm, yarn hoặc bun, chọn theo file lock) và các target trong Makefile của project đang mở; một chạm là chạy trong phiên shell `run-<project>` và mở terminal của phiên đó, phiên đang bận thì không bị chen ngang.
+- Hộp thoại nhập liệu riêng của app thay cho hộp prompt của trình duyệt khi tạo thư mục, đổi tên, tạo nhánh và đặt tên phiên, báo tên sai ngay khi gõ.
+
+### Thay đổi
+- Xoá file hoặc thư mục trong tab File giờ chuyển vào Thùng rác (`~/.Trash` trên macOS, thùng rác chuẩn freedesktop trên Linux) thay vì xoá hẳn; nếu không chuyển được thì file vẫn giữ nguyên.
+
 ## [1.21.1] - 2026-11-30
 
 ### Sửa

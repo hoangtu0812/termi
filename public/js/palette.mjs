@@ -9,6 +9,7 @@ import { quickStart } from './welcome.mjs';
 import { t } from './i18n.mjs';
 import { sessionTab } from './tab-memory.mjs';
 import { openFile } from './viewer.mjs';
+import { loadScripts, runScript } from './project-scripts.mjs';
 
 const MAX_RESULTS = 40;
 const TABS = [
@@ -93,6 +94,21 @@ function searchFiles(palette) {
   }, FILE_SEARCH_DELAY_MS);
 }
 
+function addScripts(palette) {
+  const dir = cur()?.dir;
+  if (!dir) return;
+  loadScripts(dir)
+    .then(({ scripts }) => {
+      const hint = t('Lệnh của project · {0}', dir.split('/').pop());
+      palette.scripts = scripts.map(script => {
+        const run = () => runScript(dir, script);
+        return { icon: 'zap', label: script.command, hint, run };
+      });
+      if ($('d-cmd').open) drawPalette(palette);
+    })
+    .catch(error => console.warn('palette scripts', error));
+}
+
 const paletteItems = () => [...sessionItems(), ...projectItems(), ...commandItems()];
 
 function paletteRow(it, i, palette) {
@@ -108,7 +124,7 @@ function paletteRow(it, i, palette) {
 
 function drawPalette(palette) {
   const list = $('cmd-list');
-  palette.shown = matchPalette([...palette.all, ...palette.files], $('cmd-q').value);
+  palette.shown = matchPalette([...palette.all, ...palette.scripts, ...palette.files], $('cmd-q').value);
   palette.sel = Math.min(palette.sel, Math.max(0, palette.shown.length - 1));
   const rows = palette.shown.map((it, i) => paletteRow(it, i, palette));
   list.replaceChildren(...(rows.length ? rows : [el('div', 'empty', t('Không có gì khớp'))]));
@@ -139,7 +155,7 @@ function onPaletteKey(palette, e) {
 
 function openPalette() {
   if ($('d-cmd').open) return;
-  const palette = { all: paletteItems(), files: [], shown: [], sel: 0, timer: null };
+  const palette = { all: paletteItems(), scripts: [], files: [], shown: [], sel: 0, timer: null };
   const input = $('cmd-q');
   input.value = '';
   input.oninput = () => {
@@ -149,6 +165,7 @@ function openPalette() {
   };
   input.onkeydown = e => onPaletteKey(palette, e);
   drawPalette(palette);
+  addScripts(palette);
   $('d-cmd').showModal();
   input.focus();
 }

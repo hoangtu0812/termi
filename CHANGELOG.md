@@ -6,6 +6,13 @@ All notable changes to termi are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- Project commands: the Quick actions sheet and the command palette list the `package.json` scripts (npm, pnpm, yarn or bun, picked from the lockfile) and Makefile targets of the open project; one tap runs it in a `run-<project>` shell session and opens its terminal, and a busy session is never interrupted.
+- A built-in input dialog replaces the browser prompt for new folders, renames, new branches and session names, and flags invalid names while you type.
+
+### Changed
+- Deleting a file or folder in Files now moves it to the Trash (`~/.Trash` on macOS, the freedesktop trash on Linux) instead of deleting it for good; if that is not possible the file is left untouched.
+
 ## [1.21.1] - 2026-11-30
 
 ### Fixed

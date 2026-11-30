@@ -1,6 +1,7 @@
 import { api, safely, toast } from './api.mjs';
 import { $, agentName, el } from './dom.mjs';
 import { icon } from './icons.mjs';
+import { loadScripts, scriptButton } from './project-scripts.mjs';
 import { S, cur, st } from './state.mjs';
 import { t } from './i18n.mjs';
 
@@ -69,12 +70,22 @@ function actionButton([emoji, name, desc, cmd, ask], agent) {
   return b;
 }
 
+const heading = text => el('div', 'qhead', text);
+
+function scriptNodes() {
+  const { dir, scripts = [] } = S.projectScripts || {};
+  if (!scripts.length || dir !== cur()?.dir) return [];
+  const close = () => $('d-quick').close();
+  return [heading(t('Lệnh của project')), ...scripts.map(script => scriptButton(dir, script, close))];
+}
+
 function renderQuick(agent) {
   const general = quickList().map(row => actionButton(row, agent)).filter(Boolean);
   const own = asRows(S.quickProject || []).map(row => actionButton(row, agent)).filter(Boolean);
-  if (!own.length) return $('quick-list').replaceChildren(...general);
-  const heading = text => el('div', 'qhead', text);
-  $('quick-list').replaceChildren(heading(t('Riêng {0}', projectName())), ...own, heading(t('Dùng chung')), ...general);
+  const scripts = scriptNodes();
+  if (!own.length) return $('quick-list').replaceChildren(...general, ...scripts);
+  $('quick-list').replaceChildren(heading(t('Riêng {0}', projectName())), ...own, heading(t('Dùng chung')), ...general,
+    ...scripts);
 }
 const BLANK_ACTION = { emoji: '⚡', name: '', desc: '', text: '', ask: false };
 
@@ -83,10 +94,13 @@ function openQuick() {
   renderQuick(cur().agent);
   $('d-quick').showModal();
   const dir = encodeURIComponent(cur().dir);
-  Promise.all([api('api/quick').catch(() => S.quickCustom), api(`api/quick/project?dir=${dir}`).catch(() => null)])
-    .then(([general, own]) => {
+  const scripts = loadScripts(cur().dir).catch(() => null);
+  const own = api(`api/quick/project?dir=${dir}`).catch(() => null);
+  Promise.all([api('api/quick').catch(() => S.quickCustom), own, scripts])
+    .then(([general, own, projectScripts]) => {
       S.quickCustom = general;
       S.quickProject = own;
+      S.projectScripts = projectScripts;
       if ($('d-quick').open && !S.quickEditing) renderQuick(cur().agent);
     });
 }

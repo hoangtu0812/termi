@@ -22,6 +22,7 @@ dialog input:not([type=checkbox]), dialog select {
   width:100%;
 }
 dialog .chk { flex-direction:row; align-items:center; gap:8px; color:var(--fg); font-size:14px; }
+.ask-err { min-height:1.2em; margin-top:-6px; color:var(--del); font-size:12.5px; }
 dialog .acts { display:flex; justify-content:flex-end; gap:8px; margin-top:4px; }
 dialog .flabel {
   font-size:13px;
