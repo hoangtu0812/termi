@@ -63,3 +63,11 @@
 .ciacts { display:flex; flex-wrap:wrap; gap:6px; padding:0 14px 10px 44px; }
 .ciacts .btn svg.i { width:13px; height:13px; }
 .ciacts .btn.danger { color:var(--del); }
+.cis.skipped { background:var(--line2); }
+.ciq { color:var(--warn); }
+.cisteps { padding:6px 0 24px; }
+.cijob, .cistep { display:flex; align-items:center; gap:10px; min-height:34px; padding:4px 16px; }
+.cijob { margin-top:8px; font-weight:600; border-top:1px solid var(--line); }
+.cistep { padding-left:40px; font-size:13px; }
+.cijob .nm, .cistep .nm { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.cistime { flex:none; font:12px var(--mono); color:var(--faint); }

@@ -185,3 +185,8 @@ test('quick actions can be kept per project', async () => {
   assert.equal((await app.post('/api/quick/project', { dir: repo, items: null })).json(), null);
   assert.equal((await app.post('/api/quick/project', { dir: os.tmpdir(), items })).status, 403);
 });
+
+test('pipeline progress checks the run id and stays inside roots', async () => {
+  assert.equal((await app.get(`/api/ci/steps?dir=${q(repo)}&run=${q('1; rm')}`)).status, 400);
+  assert.equal((await app.get(`/api/ci/steps?dir=${q(os.tmpdir())}&run=1`)).status, 403);
+});

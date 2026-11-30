@@ -1,7 +1,7 @@
 import { fail } from '../errors.mjs';
 import { git } from '../git/run.mjs';
 import { sharedResult } from '../shared-result.mjs';
-import { runAction, runLog } from './actions.mjs';
+import { runAction, runLog, runSteps } from './actions.mjs';
 import { pipelinesOf } from './normalize.mjs';
 import { azureRuns, githubRuns, pipelinesPage } from './providers.mjs';
 import { parseRemote } from './remote.mjs';
@@ -13,7 +13,7 @@ const repoLabel = remote => (remote.provider === 'github'
   ? `${remote.owner}/${remote.repo}`
   : `${remote.org}/${remote.project}/${remote.repo}`);
 
-const DEFAULT_TOOLS = { github: githubRuns, azure: azureRuns, log: runLog, act: runAction };
+const DEFAULT_TOOLS = { github: githubRuns, azure: azureRuns, log: runLog, steps: runSteps, act: runAction };
 
 export function createCi({ fetchRuns = DEFAULT_TOOLS } = {}) {
   const caches = new Map();
@@ -60,6 +60,11 @@ export function createCi({ fetchRuns = DEFAULT_TOOLS } = {}) {
     return fetchRuns.log(remote, run);
   }
 
+  async function steps(dir, id) {
+    const { remote, run } = await findRun(dir, id);
+    return fetchRuns.steps(remote, run);
+  }
+
   async function act(dir, id, action) {
     const { remote, run } = await findRun(dir, id);
     const result = await fetchRuns.act(remote, run, action);
@@ -67,5 +72,5 @@ export function createCi({ fetchRuns = DEFAULT_TOOLS } = {}) {
     return result;
   }
 
-  return { list, log, act };
+  return { list, log, steps, act };
 }
