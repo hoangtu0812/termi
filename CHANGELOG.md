@@ -6,6 +6,8 @@ All notable changes to termi are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [1.22.0] - 2026-11-30
+
 ### Added
 - Project commands: the Quick actions sheet and the command palette list the `package.json` scripts (npm, pnpm, yarn or bun, picked from the lockfile) and Makefile targets of the open project; one tap runs it in a `run-<project>` shell session and opens its terminal, and a busy session is never interrupted.
 - A built-in input dialog replaces the browser prompt for new folders, renames, new branches and session names, and flags invalid names while you type.
