@@ -98,6 +98,8 @@ test('GitHub progress lists jobs and their steps', async () => {
 test('Azure progress groups timeline tasks under their job in order', async () => {
   const timeline = { records: [
     { id: 's', type: 'Stage', name: 'Build', state: 'inProgress' },
+    { id: 'p2', type: 'Phase', name: 'Build images', state: 'pending', order: 1 },
+    { id: 'p', type: 'Phase', name: 'Job phase', state: 'inProgress', order: 1 },
     { id: 'j', parentId: 'p', type: 'Job', name: 'Job', state: 'inProgress', order: 1,
       startTime: '2026-11-30T01:00:00Z' },
     { id: 't2', parentId: 'j', type: 'Task', name: 'Test', state: 'pending', order: 2 },
@@ -105,7 +107,7 @@ test('Azure progress groups timeline tasks under their job in order', async () =
   ] };
   const { exec } = recorder([JSON.stringify(timeline)]);
   const { jobs } = await runSteps(azure, { id: '5' }, exec);
-  assert.deepEqual(jobs.map(job => [job.name, job.state]), [['Job', 'running']]);
+  assert.deepEqual(jobs.map(job => [job.name, job.state]), [['Job', 'running'], ['Build images', 'queued']]);
   assert.deepEqual(jobs[0].steps.map(step => [step.name, step.state]), [['Restore', 'success'], ['Test', 'queued']]);
   assert.deepEqual((await runSteps(azure, { id: '6' }, recorder(['']).exec)).jobs, []);
 });

@@ -43,7 +43,7 @@ async function commitSubjects(dir, shas) {
 export async function azureRuns(remote, dir, exec = execFileAsync) {
   const args = [
     'pipelines', 'runs', 'list', '--org', `https://dev.azure.com/${remote.org}`, '--project', remote.project,
-    '--top', String(RUN_LIMIT), '--output', 'json',
+    '--top', String(RUN_LIMIT), '--query-order', 'QueueTimeDesc', '--output', 'json',
   ];
   const raw = (await cliJson(exec, 'az', args, NEEDS_AZ))
     .filter(run => !run.repository?.name || run.repository.name === remote.repo);

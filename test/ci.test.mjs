@@ -70,6 +70,7 @@ test('CLI failures become clear messages', async () => {
   const runs = await azureRuns({ org: 'o', project: 'p', repo: 'r' }, '/tmp', exec);
   assert.deepEqual(runs.map(r => [r.id, r.status]), [['2', 'running']]);
   assert.equal(calls[0][0], 'az');
+  assert.equal(calls[0][calls[0].indexOf('--query-order') + 1], 'QueueTimeDesc');
 });
 
 test('a folder without a known remote has no pipelines', async () => {

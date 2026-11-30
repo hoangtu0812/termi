@@ -71,3 +71,4 @@
 .cistep { padding-left:40px; font-size:13px; }
 .cijob .nm, .cistep .nm { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .cistime { flex:none; font:12px var(--mono); color:var(--faint); }
+.cisteps .cis.queued { background:var(--line2); }

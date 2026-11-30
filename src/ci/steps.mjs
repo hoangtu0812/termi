@@ -38,9 +38,16 @@ const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0);
 const azureItem = record => item(record.name, stepState(record.state, record.result), time(record.startTime),
   time(record.finishTime));
 
+function azureJobs(records) {
+  const jobs = records.filter(record => record.type === 'Job').sort(byOrder);
+  const started = new Set(jobs.map(job => job.parentId));
+  const waiting = records.filter(record => record.type === 'Phase' && !started.has(record.id)).sort(byOrder);
+  return [...jobs, ...waiting];
+}
+
 export function azureSteps(timeline) {
   const records = timeline.records || [];
-  return records.filter(record => record.type === 'Job').sort(byOrder).slice(0, MAX_JOBS).map(job => ({
+  return azureJobs(records).slice(0, MAX_JOBS).map(job => ({
     ...azureItem(job),
     steps: records.filter(record => record.type === 'Task' && record.parentId === job.id)
       .sort(byOrder).slice(0, MAX_STEPS).map(azureItem),

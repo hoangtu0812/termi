@@ -6,6 +6,10 @@ All notable changes to termi are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Fixed
+- Azure runs that are still queued or running now appear in Pipelines; the run list was ordered by finish time, so unfinished runs fell outside the 40 shown.
+- The Progress view also lists Azure jobs of later stages that have not started yet, and steps that have not started are grey instead of yellow.
+
 ## [1.18.0] - 2026-11-30
 
 ### Added
