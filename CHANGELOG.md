@@ -6,6 +6,8 @@ All notable changes to termi are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [1.19.0] - 2026-11-30
+
 ### Changed
 - A new IDE-style look: neutral zinc greys in dark and light themes, an indigo accent by default (the old orange is still in Settings), tighter corners, smaller buttons and text, flat toolbar buttons in the side panels, square chips that light up in the accent colour, brighter git graph lanes and more compact pipeline rows.
 
