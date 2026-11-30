@@ -6,6 +6,9 @@ All notable changes to termi are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Fixed
+- The branch picker in the Git panel no longer shrinks to a sliver showing only "." when the toolbar is crowded.
+
 ## [1.16.0] - 2026-11-30
 
 ### Added

@@ -8,6 +8,9 @@ Mọi thay đổi đáng chú ý của termi được ghi ở đây. Định d�
 
 ## [Unreleased]
 
+### Sửa
+- Ô chọn nhánh trong panel Git không còn bị co lại chỉ hiện dấu "." khi thanh công cụ chật.
+
 ## [1.16.0] - 2026-11-30
 
 ### Thêm

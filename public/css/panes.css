@@ -131,6 +131,7 @@ select.sel {
   max-width:100%;
   min-width:0;
 }
+#g-branch { flex:1 1 8em; min-width:8em; }
 .grp {
   padding:12px 14px 4px;
   display:flex;
