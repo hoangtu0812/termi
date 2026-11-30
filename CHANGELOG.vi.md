@@ -8,6 +8,9 @@ Mọi thay đổi đáng chú ý của termi được ghi ở đây. Định d�
 
 ## [Unreleased]
 
+### Sửa
+- Panel Git: bấm vào thư mục chưa theo dõi (như `backup/`) giờ mở thư mục đó ở tab File thay vì báo lỗi "Đường dẫn không hợp lệ hoặc nằm ngoài TERMI_ROOTS"; repo chưa có commit nào hiện đúng tên nhánh thay vì "No commits yet on …".
+
 ## [1.21.0] - 2026-11-30
 
 ### Thêm

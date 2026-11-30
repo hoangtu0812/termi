@@ -1,6 +1,6 @@
 import { api, autosize, safely, toast } from './api.mjs';
 import { openDiff } from './diff.mjs';
-import { $, el, ltr, skel } from './dom.mjs';
+import { $, el, ltr, skel, wide } from './dom.mjs';
 import { openGraphView, refreshGraphView } from './git-graph-view.mjs';
 import { logRows } from './git-log.mjs';
 import { icon } from './icons.mjs';
@@ -42,6 +42,22 @@ function showBranches(branch, branches) {
   $('g-branch').dataset.cur = branch;
 }
 
+export function changeTarget(dir, f) {
+  const full = `${dir}/${f.path}`;
+  if (f.y !== '?') return { kind: 'diff' };
+  if (f.path.endsWith('/')) return { kind: 'folder', path: full.slice(0, -1) };
+  return { kind: 'file', path: full };
+}
+
+export const branchName = head => head.split('...')[0].replace(/^No commits yet on /, '');
+
+function openChange(g, f, diffQuery) {
+  const target = changeTarget(g.dir, f);
+  if (target.kind === 'file') return openFile(target.path);
+  if (target.kind === 'diff') return openDiff(f.path, diffQuery);
+  go(wide() ? { p: 'files', d: target.path } : { t: 'files', d: target.path, v: null });
+}
+
 function discardButton(f) {
   const button = el('button', 'ibtn');
   button.innerHTML = icon('trash');
@@ -60,7 +76,7 @@ function changeRow(g, f, isStaged) {
   const p = el('span', 'p', ltr(f.path));
   p.title = f.path;
   const diffQuery = { dir: g.dir, file: f.path, ...(isStaged ? { staged: 1 } : {}) };
-  p.onclick = () => (f.y === '?' ? openFile(g.dir + '/' + f.path) : openDiff(f.path, diffQuery));
+  p.onclick = () => openChange(g, f, diffQuery);
   const act = el('button', 'ibtn');
   act.innerHTML = icon(isStaged ? 'minus' : 'plus');
   act.setAttribute('aria-label', isStaged ? t('Bỏ stage') : 'Stage');
@@ -135,7 +151,8 @@ async function showRepos(dir) {
 
 function showGit(g) {
   S.git = g;
-  const [branch, track = ''] = g.head.split('...');
+  const branch = branchName(g.head);
+  const track = g.head.split('...')[1] || '';
   showTracking(track);
   showBranches(branch, g.branches);
   showChanges(g);

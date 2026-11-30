@@ -16,3 +16,16 @@ test('graph search matches every word, ignoring accents and case', async () => {
   assert.ok(matchesQuery(search, ''));
   assert.ok(!matchesQuery(search, 'dang xuat'));
 });
+
+test('an untracked folder in the Git panel opens as a folder, not as a file', async () => {
+  const { changeTarget } = await import('../public/js/git.mjs');
+  assert.deepEqual(changeTarget('/r', { x: '?', y: '?', path: 'backup/' }), { kind: 'folder', path: '/r/backup' });
+  assert.deepEqual(changeTarget('/r', { x: '?', y: '?', path: 'a.md' }), { kind: 'file', path: '/r/a.md' });
+  assert.deepEqual(changeTarget('/r', { x: ' ', y: 'M', path: 'a.md' }), { kind: 'diff' });
+});
+
+test('a repo without commits shows its branch name', async () => {
+  const { branchName } = await import('../public/js/git.mjs');
+  assert.equal(branchName('No commits yet on main'), 'main');
+  assert.equal(branchName('main...origin/main [ahead 1]'), 'main');
+});
