@@ -6,6 +6,8 @@ All notable changes to termi are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [1.18.0] - 2026-11-30
+
 ### Added
 - Pipelines: a Progress view for any run lists each job and step with its state and time, and refreshes every 10 s while the run is still going.
 - Running and queued runs show a time that counts up every second, and runs that waited in the queue show how long they waited.
