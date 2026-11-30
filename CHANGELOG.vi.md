@@ -8,6 +8,14 @@ Mọi thay đổi đáng chú ý của termi được ghi ở đây. Định d�
 
 ## [Unreleased]
 
+### Thêm
+- Màn Đồ thị Git: cây nhánh (bấm vào nhánh để nhảy tới commit của nó), tìm commit, lọc theo nhánh, các nút Fetch/Pull/Push/Stash, và trên màn hình rộng có khung chi tiết hiện file và diff của commit ngay cạnh danh sách; màn này nhớ commit đang chọn và vị trí cuộn.
+- Git: chuột phải hoặc giữ lâu một commit để tạo nhánh từ commit đó, chép mã, mở diff trong tab mới hoặc chuyển sang nhánh của nó; nút + tạo nhánh mới từ HEAD.
+- Panel Git: bỏ thay đổi chưa stage của một file, stash mọi thay đổi và lấy lại stash, sửa commit cuối (để trống nội dung để giữ nội dung cũ).
+- File: nút + tạo thư mục mới hoặc tải file lên thư mục đang xem; chuột phải hoặc giữ lâu một dòng để đổi tên, chép đường dẫn hoặc xoá.
+- File, diff, Đồ thị Git và log pipeline giờ mở thành tab ở đầu vùng xem, tối đa 8 tab.
+- Bảng lệnh (Ctrl/⌘+K): tìm file của project đang mở theo tên, mở Đồ thị Git và chạy fetch, pull, push hoặc stash.
+
 ## [1.20.0] - 2026-11-30
 
 ### Thêm

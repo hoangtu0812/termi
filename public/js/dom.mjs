@@ -33,4 +33,10 @@ export const dur = ts => {
       ? t('{0} phút', (x / 60) | 0)
       : t('{0} giờ {1} phút', (x / 3600) | 0, ((x % 3600) / 60) | 0);
 };
+export const fold = node =>
+  String(node || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/gi, 'd')
+    .toLowerCase();
 export const skel = (n, cls = 'sk') => Array.from({ length: n }, () => el('div', cls));

@@ -1,10 +1,10 @@
 import { fail } from '../errors.mjs';
 import { graphLayout } from '../git/graph.mjs';
 import { GIT_OPS } from '../git/ops.mjs';
-import { LOG_FORMAT, parseLog, parseNumstat, parseStatus } from '../git/parse.mjs';
+import { LOG_FORMAT, parseBranches, parseLog, parseNumstat, parseStatus } from '../git/parse.mjs';
 import { git } from '../git/run.mjs';
 import { clip } from '../text.mjs';
-import { validGitPath, validRev } from '../validate.mjs';
+import { validBranch, validGitPath, validRev } from '../validate.mjs';
 
 const LOG_LIMIT = '200';
 const MAX_OP_OUTPUT = 2000;
@@ -12,7 +12,13 @@ const NO_CHANGES = '(không có thay đổi)';
 const COMMIT_FORMAT = '%H%x1f%an%x1f%at%x1f%s%x1f%b';
 const SECOND_MS = 1000;
 
-const isBranch = name => name && !name.endsWith('/HEAD') && name !== 'origin';
+const stashCount = raw => raw.split('\n').filter(Boolean).length;
+
+function logArgs(ref) {
+  if (ref !== null && !validBranch(ref)) throw fail(400, 'Tên branch không hợp lệ');
+  const scope = ref ? [ref] : ['--all'];
+  return ['log', ...scope, '--date-order', '-n', LOG_LIMIT, `--format=${LOG_FORMAT}`, '--'];
+}
 
 async function fileDiff(dir, file, staged) {
   const text = await git(dir, 'diff', ...(staged ? ['--cached'] : []), '--', file);
@@ -39,14 +45,17 @@ export function gitRoutes({ paths }) {
   return {
     async 'GET /api/git'(query) {
       const dir = await paths.needRepo(query.get('dir'));
-      const [status, log, branches] = await Promise.all([
+      const ref = query.get('ref');
+      const [status, log, branches, stashes] = await Promise.all([
         git(dir, 'status', '--porcelain=v1', '-b', '-z'),
-        git(dir, 'log', '--all', '--date-order', '-n', LOG_LIMIT, `--format=${LOG_FORMAT}`).catch(() => ''),
-        git(dir, 'branch', '-a', '--format=%(refname:short)').catch(() => ''),
+        git(dir, ...logArgs(ref)).catch(() => ''),
+        git(dir, 'branch', '-a', '--format=%(refname)').catch(() => ''),
+        git(dir, 'stash', 'list').catch(() => ''),
       ]);
       const commits = parseLog(log);
       const graph = graphLayout(commits);
-      return { dir, ...parseStatus(status), commits, graph, branches: branches.split('\n').filter(isBranch) };
+      const refs = parseBranches(branches);
+      return { dir, ref, ...parseStatus(status), commits, graph, ...refs, stashes: stashCount(stashes) };
     },
 
     async 'GET /api/show'(query) {

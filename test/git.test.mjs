@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { graphLayout } from '../src/git/graph.mjs';
 import { GIT_OPS } from '../src/git/ops.mjs';
-import { LOG_FORMAT, marksFromStatus, parseLog, parseNumstat, parseStatus } from '../src/git/parse.mjs';
+import { LOG_FORMAT, marksFromStatus, parseBranches, parseLog, parseNumstat, parseStatus } from '../src/git/parse.mjs';
 import { git } from '../src/git/run.mjs';
 
 Object.assign(process.env, {
@@ -108,4 +108,33 @@ test('git errors become 400 with git’s message', async t => {
     assert.match(error.message, /missing/);
     return true;
   });
+});
+
+test('branch lists keep local and remote branches but skip HEAD aliases', () => {
+  const raw = ['refs/heads/main', 'refs/heads/feat/a', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/main',
+    '(HEAD detached at 1234567)', ''].join('\n');
+  assert.deepEqual(parseBranches(raw), { branches: ['main', 'feat/a', 'origin/main'], local: ['main', 'feat/a'] });
+});
+
+test('amend, new branch, stash and discard', async t => {
+  const dir = await tempRepo(t);
+  await fs.writeFile(path.join(dir, 'a.txt'), 'a');
+  await GIT_OPS.stage(dir, { paths: ['a.txt'] });
+  await GIT_OPS.commit(dir, { message: 'first' });
+  await GIT_OPS.commit(dir, { message: 'renamed', amend: true });
+  await GIT_OPS.commit(dir, { amend: true });
+  assert.equal((await git(dir, 'log', '--format=%s')).trim(), 'renamed');
+  await GIT_OPS.branch(dir, { branch: 'feat/x' });
+  assert.equal((await git(dir, 'branch', '--show-current')).trim(), 'feat/x');
+  await fs.writeFile(path.join(dir, 'a.txt'), 'changed');
+  await GIT_OPS.stash(dir);
+  assert.equal(await fs.readFile(path.join(dir, 'a.txt'), 'utf8'), 'a');
+  await GIT_OPS.stashPop(dir);
+  await fs.mkdir(path.join(dir, 'new'));
+  await fs.writeFile(path.join(dir, 'new', 'b.txt'), 'b');
+  await GIT_OPS.discard(dir, { paths: ['a.txt', 'new/'] });
+  assert.equal(await fs.readFile(path.join(dir, 'a.txt'), 'utf8'), 'a');
+  assert.equal((await git(dir, 'status', '--porcelain')).trim(), '');
+  assert.throws(() => GIT_OPS.branch(dir, { branch: '-x' }), { status: 400 });
+  assert.throws(() => GIT_OPS.branch(dir, { branch: 'ok', rev: 'HEAD~1' }), { status: 400 });
 });

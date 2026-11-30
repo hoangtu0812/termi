@@ -78,7 +78,11 @@ test('git status, log and diff', async () => {
   assert.equal(status.commits.length, 1);
   assert.equal(status.commits[0].s, 'first');
   assert.deepEqual(status.branches, ['main']);
+  assert.deepEqual(status.local, ['main']);
+  assert.equal(status.stashes, 0);
   assert.equal(status.graph.rows.length, 1);
+  assert.equal((await app.get(`/api/git?dir=${q(repo)}&ref=main`)).json().commits.length, 1);
+  assert.equal((await app.get(`/api/git?dir=${q(repo)}&ref=${q('--all')}`)).status, 400);
   assert.equal((await app.get(`/api/git?dir=${q(app.work)}`)).status, 400);
 
   await fs.writeFile(path.join(repo, 'a.txt'), 'one\nmore\n');

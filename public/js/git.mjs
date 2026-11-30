@@ -42,6 +42,18 @@ function showBranches(branch, branches) {
   $('g-branch').dataset.cur = branch;
 }
 
+function discardButton(f) {
+  const button = el('button', 'ibtn');
+  button.innerHTML = icon('trash');
+  button.setAttribute('aria-label', t('Bỏ thay đổi'));
+  button.onclick = () => {
+    if (confirm(t('Bỏ mọi thay đổi chưa stage của {0}? Không lấy lại được.', f.path))) {
+      gitOp('discard', { paths: [f.path] });
+    }
+  };
+  return button;
+}
+
 function changeRow(g, f, isStaged) {
   const code = isStaged ? f.x : f.y === '?' ? 'U' : f.y;
   const r = el('div', 'chg');
@@ -53,7 +65,9 @@ function changeRow(g, f, isStaged) {
   act.innerHTML = icon(isStaged ? 'minus' : 'plus');
   act.setAttribute('aria-label', isStaged ? t('Bỏ stage') : 'Stage');
   act.onclick = () => gitOp(isStaged ? 'unstage' : 'stage', { paths: [f.path] });
-  r.append(el('span', 'badge ' + code, code), p, act);
+  r.append(el('span', 'badge ' + code, code), p);
+  if (!isStaged) r.append(discardButton(f));
+  r.append(act);
   return r;
 }
 
@@ -63,16 +77,45 @@ function changeGroup(g, title, files, isStaged) {
   h.append(el('span', null, `${title} (${files.length})`));
   const all = el('button', 'btn sm', isStaged ? t('Bỏ stage hết') : t('Stage hết'));
   all.onclick = () => gitOp(isStaged ? 'unstage' : 'stage', { paths: files.map(f => f.path) });
+  if (!isStaged) h.append(opButton('Stash', 'stash', t('Cất tạm mọi thay đổi')));
   h.append(all);
   return [h, ...files.map(f => changeRow(g, f, isStaged))];
+}
+
+function opButton(label, op, title) {
+  const button = el('button', 'btn sm', label);
+  button.title = title;
+  button.onclick = () => gitOp(op);
+  return button;
+}
+
+function stashRow(g) {
+  if (!g.stashes) return [];
+  const row = el('div', 'grp');
+  row.append(el('span', null, t('Đã cất tạm ({0})', g.stashes)), opButton(t('Lấy lại'), 'stashPop', 'git stash pop'));
+  return [row];
 }
 
 function showChanges(g) {
   const staged = g.files.filter(f => f.x !== ' ' && f.x !== '?');
   const changed = g.files.filter(f => f.y !== ' ');
-  const nodes = [...changeGroup(g, t('Đã stage'), staged, true), ...changeGroup(g, t('Thay đổi'), changed, false)];
-  $('g-changes').replaceChildren(...(nodes.length ? nodes : [el('div', 'empty', t('Không có thay đổi nào ✓'))]));
-  $('g-commit-box').hidden = !staged.length;
+  const groups = [...changeGroup(g, t('Đã stage'), staged, true), ...changeGroup(g, t('Thay đổi'), changed, false)];
+  const nodes = groups.length ? groups : [el('div', 'empty', t('Không có thay đổi nào ✓'))];
+  $('g-changes').replaceChildren(...nodes, ...stashRow(g));
+  $('g-commit-box').hidden = !staged.length && !g.commits.length;
+  showCommitBox(staged.length > 0);
+}
+
+function showCommitBox(hasStaged) {
+  const amend = $('g-amend').checked;
+  $('g-commit').disabled = !hasStaged && !amend;
+  $('g-commit').textContent = amend ? t('Sửa commit') : 'Commit';
+  $('g-msg').placeholder = amend ? t('Để trống để giữ nội dung cũ…') : t('Nội dung commit…');
+}
+
+function newBranch(rev) {
+  const name = prompt(rev ? t('Tên nhánh mới từ commit {0}:', rev.slice(0, 7)) : t('Tên nhánh mới:'));
+  if (name?.trim()) gitOp('branch', { branch: name.trim(), ...(rev ? { rev } : {}) });
 }
 
 function showGitError(message) {
@@ -116,27 +159,34 @@ export const loadGit = safely(async dir => {
   }
   showGit(g);
 });
-const gitOp = safely(async (op, extra = {}) => {
+export const gitOp = safely(async (op, extra = {}) => {
   const btns = document.querySelectorAll('#p-git button');
   btns.forEach(b => (b.disabled = true));
   try {
     if (['fetch', 'pull', 'push'].includes(op)) toast(t('Đang {0}…', op));
     const r = await api('api/git/op', { dir: S.git.dir, op, ...extra });
     if (r.output && op !== 'stage' && op !== 'unstage') toast(r.output.split('\n').slice(-3).join('\n'));
-    if (op === 'commit') $('g-msg').value = '';
+    if (op === 'commit') {
+      $('g-msg').value = '';
+      $('g-amend').checked = false;
+    }
   } finally {
     btns.forEach(b => (b.disabled = false));
     await loadGit(S.git.dir);
   }
 });
+export const openGraph = () => S.git && openGraphView(S.git, { gitOp, newBranch });
+
 export function setupGit() {
   for (const b of document.querySelectorAll('[data-op]')) b.onclick = () => gitOp(b.dataset.op);
-  $('g-commit').onclick = () => gitOp('commit', { message: $('g-msg').value });
+  $('g-commit').onclick = () => gitOp('commit', { message: $('g-msg').value, amend: $('g-amend').checked });
+  $('g-amend').onchange = () => S.git && showChanges(S.git);
+  $('g-new-branch').onclick = () => newBranch();
   $('g-msg').oninput = e => autosize(e.target);
   $('g-repo').onchange = () => go({ g: $('g-repo').value });
   $('g-reload').onclick = () => loadGit(S.git?.dir || $('g-repo').value);
   $('g-all').onclick = () => openDiff(t('Thay đổi chưa commit'), { dir: S.git.dir });
-  $('g-graph').onclick = () => S.git && openGraphView(S.git);
+  $('g-graph').onclick = openGraph;
   $('g-branch').onchange = e => {
     const b = e.target.value;
     if (confirm(t('Chuyển sang branch "{0}"?', b))) gitOp('checkout', { branch: b });

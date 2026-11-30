@@ -6,6 +6,14 @@ All notable changes to termi are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- Git Graph view: a branch tree (click a branch to jump to its commit), commit search, a branch filter, Fetch/Pull/Push/Stash buttons and, on wide screens, a details pane with the commit's files and diff next to the list; the view remembers the selected commit and scroll position.
+- Git: right-click or long-press a commit to create a branch from it, copy its hash, open its diff in a new tab or switch to its branch; a + button creates a branch from HEAD.
+- Git panel: discard unstaged changes of a file, stash all changes and pop the stash, and amend the last commit (leave the message empty to keep it).
+- Files: a + button makes a new folder or uploads files into the current folder; right-click or long-press a row to rename, copy the path or delete.
+- Files, diffs, the Git graph and pipeline logs now open as tabs at the top of the viewer, up to 8 at a time.
+- Command palette (Ctrl/⌘+K): search files of the current project by name, open the Git graph and run fetch, pull, push or stash.
+
 ## [1.20.0] - 2026-11-30
 
 ### Added

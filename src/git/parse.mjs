@@ -60,3 +60,14 @@ export function marksFromStatus(raw, rel) {
   }
   return marks;
 }
+
+const shortRef = ref => ref.replace(/^refs\/(heads|remotes)\//, '');
+const isBranchRef = ref => /^refs\/(heads|remotes)\//.test(ref) && !ref.endsWith('/HEAD');
+
+export function parseBranches(raw) {
+  const refs = raw.split('\n').filter(isBranchRef);
+  return {
+    branches: refs.map(shortRef),
+    local: refs.filter(ref => ref.startsWith('refs/heads/')).map(shortRef),
+  };
+}

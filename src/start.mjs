@@ -23,6 +23,7 @@ import { createLogRotator, launchdLogFiles } from './log-rotate.mjs';
 import { createRepoFinder } from './repos.mjs';
 import { createCi } from './ci/index.mjs';
 import { ciRoutes } from './routes/ci.mjs';
+import { fileOpRoutes } from './routes/file-ops.mjs';
 import { fileRoutes } from './routes/files.mjs';
 import { gitRoutes } from './routes/git.mjs';
 import { notifyRoutes } from './routes/notify.mjs';
@@ -88,7 +89,7 @@ export async function init(config) {
 
 const ROUTE_TABLES = [
   sessionRoutes, terminalRoutes, projectRoutes, fileRoutes, gitRoutes, notifyRoutes, usageRoutes, settingsRoutes,
-  ciRoutes,
+  ciRoutes, fileOpRoutes,
 ];
 
 function createServer(context) {

@@ -38,7 +38,7 @@ function uploadName(header) {
   return `${stamp}-${crypto.randomBytes(3).toString('hex')}-${name}`;
 }
 
-async function saveUpload(req, dest) {
+export async function saveUpload(req, dest) {
   let size = 0;
   req.on('data', chunk => {
     size += chunk.length;

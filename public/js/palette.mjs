@@ -1,5 +1,6 @@
-import { safely } from './api.mjs';
-import { $, ago, el } from './dom.mjs';
+import { api, safely } from './api.mjs';
+import { gitOp, openGraph } from './git.mjs';
+import { $, ago, el, fold } from './dom.mjs';
 import { icon } from './icons.mjs';
 import { newSession } from './new-session.mjs';
 import { S, cur, go } from './state.mjs';
@@ -7,6 +8,7 @@ import { THEMES, setTheme } from './theme.mjs';
 import { quickStart } from './welcome.mjs';
 import { t } from './i18n.mjs';
 import { sessionTab } from './tab-memory.mjs';
+import { openFile } from './viewer.mjs';
 
 const MAX_RESULTS = 40;
 const TABS = [
@@ -17,12 +19,8 @@ const TABS = [
   ['ci', 'Pipelines', 'zap'],
 ];
 
-export const fold = node =>
-  String(node || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/gi, 'd')
-    .toLowerCase();
+const FILE_SEARCH_MIN = 2;
+const FILE_SEARCH_DELAY_MS = 250;
 
 export function matchPalette(items, query) {
   const words = fold(query).split(/\s+/).filter(Boolean);
@@ -60,10 +58,39 @@ function commandItems() {
   if (x) {
     for (const [tab, n, ic] of TABS) cmd(ic, t('Mở tab {0}', n), () => go({ t: tab, v: null }), x.title || x.name);
   }
+  if (S.git) items.push(...gitItems());
   cmd('gear', t('Cài đặt'), () => $('b-settings').click());
   cmd('bell', t('Thông báo'), () => $('b-bell').click());
   for (const [k, [n, ic]] of Object.entries(THEMES)) cmd(ic, t('Giao diện: {0}', n), () => setTheme(k));
   return items;
+}
+
+function gitItems() {
+  const hint = `Git · ${S.git.dir.split('/').pop()}`;
+  const item = (iconName, label, run) => ({ icon: iconName, label, hint, run });
+  return [
+    item('git', t('Mở đồ thị Git'), openGraph),
+    ...['fetch', 'pull', 'push', 'stash'].map(op => item('refresh', `Git ${op}`, () => gitOp(op))),
+  ];
+}
+
+function searchFiles(palette) {
+  clearTimeout(palette.timer);
+  const term = $('cmd-q').value.trim();
+  const dir = cur()?.dir || S.filesDir;
+  if (term.length < FILE_SEARCH_MIN || !dir) return;
+  palette.timer = setTimeout(() => {
+    api(`api/find?dir=${encodeURIComponent(dir)}&q=${encodeURIComponent(term)}`)
+      .then(found => {
+        if (!$('d-cmd').open || $('cmd-q').value.trim() !== term) return;
+        palette.files = found.map(f => {
+          const run = () => openFile(f.path);
+          return { icon: 'file', label: f.rel.split('/').pop(), hint: f.rel, run };
+        });
+        drawPalette(palette);
+      })
+      .catch(error => console.warn('palette file search', error));
+  }, FILE_SEARCH_DELAY_MS);
 }
 
 const paletteItems = () => [...sessionItems(), ...projectItems(), ...commandItems()];
@@ -81,7 +108,7 @@ function paletteRow(it, i, palette) {
 
 function drawPalette(palette) {
   const list = $('cmd-list');
-  palette.shown = matchPalette(palette.all, $('cmd-q').value);
+  palette.shown = matchPalette([...palette.all, ...palette.files], $('cmd-q').value);
   palette.sel = Math.min(palette.sel, Math.max(0, palette.shown.length - 1));
   const rows = palette.shown.map((it, i) => paletteRow(it, i, palette));
   list.replaceChildren(...(rows.length ? rows : [el('div', 'empty', t('Không có gì khớp'))]));
@@ -112,12 +139,13 @@ function onPaletteKey(palette, e) {
 
 function openPalette() {
   if ($('d-cmd').open) return;
-  const palette = { all: paletteItems(), shown: [], sel: 0 };
+  const palette = { all: paletteItems(), files: [], shown: [], sel: 0, timer: null };
   const input = $('cmd-q');
   input.value = '';
   input.oninput = () => {
     palette.sel = 0;
     drawPalette(palette);
+    searchFiles(palette);
   };
   input.onkeydown = e => onPaletteKey(palette, e);
   drawPalette(palette);
