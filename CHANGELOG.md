@@ -6,6 +6,9 @@ All notable changes to termi are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed
+- On wide screens (900 px and up) the Files and Git panels are denser: shorter rows, smaller toolbars and 44 px commit rows, so about half again as many lines fit.
+
 ### Fixed
 - The branch picker in the Git panel no longer shrinks to a sliver showing only "." when the toolbar is crowded.
 
