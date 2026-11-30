@@ -8,6 +8,8 @@ const BRANCH = /^[A-Za-z0-9._/-]{1,200}$/;
 const LOCAL_OR_TAILNET_HOST = /^(localhost|127\.0\.0\.1|[a-z0-9-]+\.[a-z0-9-]+\.ts\.net)(:\d+)?$/i;
 const CLOCK_TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 const MAX_GIT_PATH_LENGTH = 4096;
+const MAX_FILE_NAME_LENGTH = 255;
+const FILE_NAME_FORBIDDEN = /[/\\\0]/;
 const NAMED_KEYS = [
   'Escape', 'C-c', 'C-d', 'Tab', 'BTab', 'Up', 'Down', 'Left', 'Right', 'Enter', 'PageUp', 'PageDown',
   'Home', 'End', 'DC',
@@ -30,6 +32,11 @@ export function validBranch(value) {
 
 export function validGitPath(value) {
   return typeof value === 'string' && value.length > 0 && value.length < MAX_GIT_PATH_LENGTH && !value.includes('\0');
+}
+
+export function validFileName(value) {
+  if (typeof value !== 'string' || !value || value.length > MAX_FILE_NAME_LENGTH) return false;
+  return value !== '.' && value !== '..' && !FILE_NAME_FORBIDDEN.test(value);
 }
 
 const isInside = (real, roots) => roots.some(root => real === root || real.startsWith(root + path.sep));

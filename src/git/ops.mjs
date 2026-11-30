@@ -1,5 +1,5 @@
 import { fail } from '../errors.mjs';
-import { validBranch, validGitPath } from '../validate.mjs';
+import { validBranch, validGitPath, validRev } from '../validate.mjs';
 import { git } from './run.mjs';
 
 const MAX_COMMIT_MESSAGE = 5000;
@@ -24,11 +24,31 @@ async function unstage(dir, body) {
   }
 }
 
-function commit(dir, { message }) {
-  if (typeof message !== 'string' || !message.trim() || message.length > MAX_COMMIT_MESSAGE) {
+function commit(dir, { message = '', amend }) {
+  const hasText = typeof message === 'string' && message.trim() !== '';
+  if (typeof message !== 'string' || message.length > MAX_COMMIT_MESSAGE || (!hasText && !amend)) {
     throw fail(400, 'Cần nội dung commit');
   }
-  return git(dir, 'commit', '-m', message);
+  if (!amend) return git(dir, 'commit', '-m', message);
+  return git(dir, 'commit', '--amend', ...(hasText ? ['-m', message] : ['--no-edit']));
+}
+
+function createBranch(dir, { branch, rev }) {
+  if (!validBranch(branch)) throw fail(400, 'Tên branch không hợp lệ');
+  if (rev !== undefined && !validRev(rev)) throw fail(400, 'Mã commit không hợp lệ');
+  return git(dir, 'switch', '-c', branch, ...(rev ? [rev] : []));
+}
+
+const insideOrSame = (file, target) => file === target || file.startsWith(target.replace(/\/?$/, '/'));
+
+async function discard(dir, body) {
+  const paths = requirePaths(body);
+  const known = (await git(dir, 'ls-files', '-z', '--', ...paths)).split('\0').filter(Boolean);
+  const tracked = paths.filter(target => known.some(file => insideOrSame(file, target)));
+  const untracked = paths.filter(target => !tracked.includes(target));
+  if (tracked.length) await git(dir, 'restore', '--worktree', '--', ...tracked);
+  if (untracked.length) await git(dir, 'clean', '-f', '-d', '-q', '--', ...untracked);
+  return '';
 }
 
 async function push(dir) {
@@ -53,4 +73,8 @@ export const GIT_OPS = {
   pull: dir => git(dir, 'pull', '--ff-only'),
   fetch: dir => git(dir, 'fetch', '--all', '--prune'),
   checkout,
+  branch: createBranch,
+  discard,
+  stash: dir => git(dir, 'stash', 'push', '--include-untracked'),
+  stashPop: dir => git(dir, 'stash', 'pop'),
 };

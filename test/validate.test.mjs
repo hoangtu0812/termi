@@ -4,7 +4,8 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {
-  safeDir, safePath, validBranch, validGitPath, validHost, validKey, validName, validRev, validTime, validUuid,
+  safeDir, safePath, validBranch, validFileName, validGitPath, validHost, validKey, validName, validRev, validTime,
+  validUuid,
 } from '../src/validate.mjs';
 
 async function tempRoot(t) {
@@ -39,6 +40,8 @@ test('branch names', () => {
 test('git paths', () => {
   for (const ok of ['a.txt', 'dir/with space.md', 'x'.repeat(4095)]) assert.ok(validGitPath(ok));
   for (const bad of ['', 'a\0b', 'x'.repeat(4096), null]) assert.ok(!validGitPath(bad));
+  for (const ok of ['a.txt', 'tên mới', '.env', 'x'.repeat(255)]) assert.ok(validFileName(ok));
+  for (const bad of ['', '.', '..', 'a/b', 'a\\b', 'a\0b', 'x'.repeat(256), 3]) assert.ok(!validFileName(bad));
 });
 
 test('hosts accepted against DNS rebinding', () => {
