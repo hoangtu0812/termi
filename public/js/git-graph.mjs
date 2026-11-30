@@ -15,7 +15,7 @@ const HUE_STEPS = 360;
 const HASH_MULTIPLIER = 31;
 
 const laneX = lane => PAD + lane * LW;
-const graphWidth = width => PAD * 2 + (Math.min(width, MAX_LANES) - 1) * LW;
+export const graphWidth = width => PAD * 2 + (Math.min(width, MAX_LANES) - 1) * LW;
 const rowHeight = () => (globalThis.matchMedia?.(COMPACT_QUERY).matches ? COMPACT_ROW_HEIGHT : TALL_ROW_HEIGHT);
 
 function segmentPath([a, ya, b, yb], height) {
@@ -53,22 +53,34 @@ export function authorHue(name) {
   return hash % HUE_STEPS;
 }
 
-function authorAvatar(name) {
+export function authorAvatar(name) {
   const a = el('span', 'aav', (name.trim()[0] || '?').toUpperCase());
   a.style.background = `hsl(${authorHue(name)} 55% 45%)`;
   a.title = name;
   return a;
 }
 
-export function graphSvg(c, row, width) {
+export const laneColor = lane => LANE_COLORS[lane % LANE_COLORS.length];
+
+export function wipSvg(lane, width, height) {
+  const w = graphWidth(width);
+  const x = laneX(lane);
+  const y = height / 2;
+  const color = laneColor(lane);
+  const line = `<path d="M${x} ${y}V${height}" stroke="${color}" stroke-width="2" stroke-dasharray="3 3"/>`;
+  const ring = `stroke="${color}" stroke-width="2" stroke-dasharray="2 2"`;
+  const dot = `<circle cx="${x}" cy="${y}" r="5" fill="var(--bg)" ${ring}/>`;
+  return `<svg width="${w}" height="${height}" aria-hidden="true">${line}${dot}</svg>`;
+}
+
+export function graphSvg(c, row, width, height = rowHeight()) {
   const w = graphWidth(width);
   const isHead = c.refs.some(r => r.startsWith('HEAD'));
-  const height = rowHeight();
   const shapes = row.seg.map(seg => segmentPath(seg, height)).join('') + commitDot(c, row, isHead, height);
   return `<svg width="${w}" height="${height}" viewBox="0 0 ${w} ${height}" aria-hidden="true">${shapes}</svg>`;
 }
 
-function refKind(ref, name) {
+export function refKind(ref, name) {
   if (ref.startsWith('HEAD -> ')) return 'head';
   if (ref.startsWith('tag: ')) return 'tag';
   return name.includes('/') ? 'rm' : 'br';

@@ -1,6 +1,7 @@
 import { api, autosize, safely, toast } from './api.mjs';
 import { openDiff } from './diff.mjs';
 import { $, el, ltr, skel } from './dom.mjs';
+import { openGraphView, refreshGraphView } from './git-graph-view.mjs';
 import { logRows } from './git-log.mjs';
 import { icon } from './icons.mjs';
 import { loadRepos } from './poll.mjs';
@@ -96,6 +97,7 @@ function showGit(g) {
   showBranches(branch, g.branches);
   showChanges(g);
   $('g-log').replaceChildren(...logRows(g));
+  refreshGraphView(g);
 }
 
 export const loadGit = safely(async dir => {
@@ -134,6 +136,7 @@ export function setupGit() {
   $('g-repo').onchange = () => go({ g: $('g-repo').value });
   $('g-reload').onclick = () => loadGit(S.git?.dir || $('g-repo').value);
   $('g-all').onclick = () => openDiff(t('Thay đổi chưa commit'), { dir: S.git.dir });
+  $('g-graph').onclick = () => S.git && openGraphView(S.git);
   $('g-branch').onchange = e => {
     const b = e.target.value;
     if (confirm(t('Chuyển sang branch "{0}"?', b))) gitOp('checkout', { branch: b });
