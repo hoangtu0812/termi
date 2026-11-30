@@ -8,6 +8,8 @@ Mọi thay đổi đáng chú ý của termi được ghi ở đây. Định d�
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-11-30
+
 ### Thêm
 - Hàng phím của terminal có Ctrl và Alt áp dụng cho phím gõ kế tiếp (Ctrl+R, Ctrl+W, Alt+B…), và nút `#+=` hiện thêm hàng ký hiệu khó gõ trên bàn phím điện thoại cùng Home, End, Del.
 
