@@ -38,6 +38,7 @@ export const openDiff = safely(async (title, qs) => {
   if (wide()) openViewer(title, diffBox(r, true), null, [t('Một cột'), diffBox(r, false), t('Hai cột')]);
   else openViewer(title, diffBox(r, false));
 });
+export const diffView = async qs => diffBox(await api('api/show?' + new URLSearchParams(qs)), false);
 function diffBox(r, split) {
   const box = el('div', 'dv'),
     diff = split ? diffSplitNode(r.text) : diffNode(r.text);

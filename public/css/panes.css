@@ -194,9 +194,9 @@ select.sel {
   text-overflow:ellipsis;
   max-width:100%;
 }
-.commit { display:flex; gap:8px; padding:12px 14px; align-items:flex-end; }
+.commit { display:flex; flex-wrap:wrap; gap:8px; padding:12px 14px; align-items:center; }
 .commit textarea {
-  flex:1;
+  flex:1 1 100%;
   min-height:40px;
   max-height:140px;
   padding:9px 12px;
@@ -205,6 +205,7 @@ select.sel {
   background:var(--card);
   resize:vertical;
 }
+.amend { flex:1; display:flex; align-items:center; gap:6px; color:var(--dim); font-size:12.5px; }
 .log { padding:4px 0 24px; }
 .cm { display:flex; align-items:center; height:56px; cursor:pointer; padding-right:14px; border-radius:6px; }
 @media (hover: hover) { .cm:hover { background:var(--hover); } }

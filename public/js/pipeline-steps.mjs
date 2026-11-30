@@ -2,7 +2,7 @@ import { api, safely } from './api.mjs';
 import { el } from './dom.mjs';
 import { t } from './i18n.mjs';
 import { duration, liveSpan, stateBadge } from './pipelines-view.mjs';
-import { openViewer } from './viewer.mjs';
+import { openViewer, viewerHas } from './viewer.mjs';
 
 const STEPS_REFRESH_MS = 10_000;
 const ACTIVE_STATES = new Set(['queued', 'running']);
@@ -39,8 +39,8 @@ export const showSteps = safely(async (dir, run) => {
   openViewer(t('Tiến độ {0}', run.number), box);
   if (run.status === 'completed' || !stillRunning(jobs)) return;
   const timer = setInterval(() => {
-    if (!box.isConnected) return clearInterval(timer);
-    if (document.visibilityState !== 'visible') return;
+    if (!viewerHas(box)) return clearInterval(timer);
+    if (!box.isConnected || document.visibilityState !== 'visible') return;
     load()
       .then(latest => stillRunning(latest) || clearInterval(timer))
       .catch(error => console.warn('pipeline progress', error));

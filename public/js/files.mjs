@@ -1,6 +1,8 @@
 import { api, safely } from './api.mjs';
 import { $, ago, el, size, skel } from './dom.mjs';
+import { onMenu } from './action-menu.mjs';
 import { renderCrumb } from './file-crumb.mjs';
+import { openFileMenu, setupFileOps } from './file-ops.mjs';
 import { icon } from './icons.mjs';
 import { S, go } from './state.mjs';
 import { openFile } from './viewer.mjs';
@@ -51,6 +53,7 @@ function entryRow(f, depth) {
   b.append(pic);
   b.append(el('span', 'nm', f.name), el('span', 'meta', f.dir ? '' : `${size(f.size)} · ${ago(f.mtime)}`));
   if (f.git) b.append(gitMark(f));
+  onMenu(b, () => openFileMenu(f, reloadFiles));
   if (!f.dir) {
     b.onclick = () => openFile(f.path);
     return b;
@@ -103,7 +106,10 @@ export const loadFiles = safely(async wanted => {
   $('f-list').replaceChildren(...rowsFor(r.entries, 0));
   if (!r.entries.length) $('f-list').replaceChildren(el('div', 'empty', t('Thư mục trống')));
 });
+const reloadFiles = () => loadFiles(S.filesDir);
+
 export function setupFiles() {
+  setupFileOps(reloadFiles);
   ft('js mjs cjs jsx', 'code', '#d4b106');
   ft('ts tsx', 'code', '#3178c6');
   ft('py', 'code', '#4b8bbe');
@@ -125,5 +131,5 @@ export function setupFiles() {
   ft('yml yaml toml ini env conf cfg xml lock', 'doc', 'var(--faint)');
   ft('png jpg jpeg gif webp svg ico bmp avif', 'image', '#c678dd');
   $('f-home').onclick = () => go({ d: null });
-  $('f-reload').onclick = () => loadFiles(S.filesDir);
+  $('f-reload').onclick = reloadFiles;
 }

@@ -8,7 +8,8 @@ import { changedRange } from '../public/js/diff.mjs';
 import { crumbParts } from '../public/js/file-crumb.mjs';
 import { lineCount } from '../public/js/highlight.mjs';
 import { trackingState } from '../public/js/git.mjs';
-import { fold, matchPalette } from '../public/js/palette.mjs';
+import { matchPalette } from '../public/js/palette.mjs';
+import { fold } from '../public/js/dom.mjs';
 import { contextPercent } from '../public/js/usage.mjs';
 import { watchDisconnect } from '../public/js/reconnect.mjs';
 import { installModifiers, modifyKey, modOn, toggleMod } from '../public/js/key-mods.mjs';
@@ -284,7 +285,7 @@ test('the uncommitted row is a dashed ring on the HEAD lane', async () => {
 });
 
 test('graph rows show HEAD or a local branch before remotes and tags', async () => {
-  const { shownRefs } = await import('../public/js/git-graph-view.mjs');
+  const { shownRefs } = await import('../public/js/git-graph-table.mjs');
   const refs = ['origin/main', 'tag: v1.0', 'HEAD -> main', 'origin/HEAD'];
   assert.deepEqual(shownRefs(refs).map(ref => [ref.name, ref.kind]),
     [['main', 'head'], ['v1.0', 'tag'], ['origin/main', 'rm']]);

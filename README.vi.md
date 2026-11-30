@@ -66,10 +66,11 @@ termi là một web app nhỏ chạy ngay trên Mac của bạn, mở từ đi�
 | 🖼️ | **Gửi ảnh và file** | Chọn từ bộ sưu tập hoặc file bất kỳ, hiện ô thu nhỏ; đường dẫn tự ghép vào tin nhắn khi gửi để Claude đọc được. |
 | 📊 | **Usage** | Chip trên header: hạn mức gói của agent (Claude 5 giờ / 7 ngày, Codex), ngữ cảnh của phiên, CPU / RAM / ổ đĩa; chạm để xem chi tiết và lúc reset. |
 | 🔔 | **Thông báo đẩy** | Web Push (VAPID, không cần dịch vụ trung gian) khi Claude xong việc hoặc đang chờ xác nhận, và khi pipeline của project đang mở chạy xong hoặc lỗi. |
-| 📁 | **Duyệt file** | Icon và màu theo loại file, đánh dấu file/thư mục đang thay đổi theo git; cây thư mục mở ngay tại chỗ (nháy đúp để vào hẳn thư mục), đọc file và ảnh, xem trước Markdown như trên GitHub (kể cả sơ đồ Mermaid), chèn đường dẫn vào prompt; có thể mở thư mục trong VS Code web (xem `docs/GUIDE-v1.1-vscode-web.md`). |
-| 🌳 | **Git** | Cây commit dạng đồ thị (làn màu, đường merge, nhãn branch/tag) ở panel bên và ở màn Đồ thị toàn chiều rộng, mỗi commit một dòng; stage, bỏ stage, commit, fetch, pull, push, đổi branch; xem diff theo file hoặc theo commit. |
+| 📁 | **Duyệt file** | Icon và màu theo loại file, đánh dấu file/thư mục đang thay đổi theo git; cây thư mục mở ngay tại chỗ (nháy đúp để vào hẳn thư mục), tạo thư mục, đổi tên, xoá và tải file lên thư mục đang xem (chuột phải hoặc giữ lâu một dòng), đọc file và ảnh, xem trước Markdown như trên GitHub (kể cả sơ đồ Mermaid), chèn đường dẫn vào prompt; có thể mở thư mục trong VS Code web (xem `docs/GUIDE-v1.1-vscode-web.md`). |
+| 🌳 | **Git** | Cây commit dạng đồ thị (làn màu, đường merge, nhãn branch/tag) ở panel bên và ở màn Đồ thị toàn chiều rộng, mỗi commit một dòng, có cây nhánh, tìm commit, lọc theo nhánh và khung chi tiết commit; stage, bỏ stage, bỏ thay đổi, stash, commit hoặc sửa commit cuối, fetch, pull, push, đổi hoặc tạo branch; xem diff theo file hoặc theo commit. |
 | 🚦 | **Pipelines** | Các lần chạy GitHub Actions và Azure Pipelines của repo đang mở, tự làm mới mỗi 15 giây, thời gian tự đếm và có thời gian chờ hàng đợi; màn Tiến độ liệt kê từng job và bước kèm trạng thái và thời gian, lần chạy lỗi xem được log lỗi. |
 | 📱 | **Responsive** | Máy tính: sidebar và các tab. Điện thoại: thanh tab dưới. Giao diện Tự động / Sáng / Tối (nút ☀ ở đầu sidebar); giữ màn hình sáng khi đang mở app (Screen Wake Lock); cài được như app (PWA). |
+| 🗔 | **Tab và bảng lệnh** | File, diff, Đồ thị Git và log pipeline mở thành các tab để chuyển qua lại; Ctrl/⌘+K tìm phiên, project, lệnh, thao tác Git và file theo tên. |
 | 🌐 | **Tiếng Việt / English** | Đổi ngôn ngữ giao diện trong Cài đặt → Ngôn ngữ · Language; thông báo đẩy dùng theo ngôn ngữ đã chọn. |
 
 ## Kiến trúc
