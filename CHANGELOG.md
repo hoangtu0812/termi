@@ -6,6 +6,12 @@ All notable changes to termi are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed
+- `run-<project>` sessions that sit idle at a shell prompt, detached, for 30 minutes are closed automatically.
+
+### Fixed
+- A project command no longer appears twice in a freshly created `run-<project>` terminal; termi waits for the shell prompt before typing it.
+
 ## [1.22.0] - 2026-11-30
 
 ### Added

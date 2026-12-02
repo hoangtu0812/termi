@@ -8,6 +8,12 @@ Mọi thay đổi đáng chú ý của termi được ghi ở đây. Định d�
 
 ## [Unreleased]
 
+### Thay đổi
+- Phiên `run-<project>` nằm yên ở dấu nhắc shell, không ai mở, quá 30 phút sẽ tự đóng.
+
+### Sửa
+- Lệnh của project không còn hiện hai lần trong terminal của phiên `run-<project>` mới tạo; termi chờ shell hiện dấu nhắc rồi mới gõ lệnh.
+
 ## [1.22.0] - 2026-11-30
 
 ### Thêm

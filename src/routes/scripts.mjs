@@ -1,23 +1,16 @@
-import path from 'node:path';
 import { fail } from '../errors.mjs';
 import { readScripts } from '../project-scripts.mjs';
+import { isShell, runSessionName, waitForPrompt } from '../run-sessions.mjs';
 import { target, tmux } from '../tmux/client.mjs';
 
-const SHELLS = new Set(['bash', 'zsh', 'sh', 'fish', 'dash', 'ksh']);
-const RUN_PREFIX = 'run-';
-const MAX_SESSION_NAME = 40;
-
-export function runSessionName(dir) {
-  const base = path.basename(dir).replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'project';
-  return (RUN_PREFIX + base).slice(0, MAX_SESSION_NAME);
-}
-
 async function ensureShell(sessions, name, dir) {
-  await sessions.create({ name, dir }).catch(error => {
+  const created = await sessions.create({ name, dir }).then(() => true, error => {
     if (error.status !== 409) throw error;
+    return false;
   });
+  if (created) await waitForPrompt(name);
   const { stdout } = await tmux('display-message', '-p', '-t', target(name), '#{pane_current_command}');
-  if (!SHELLS.has(stdout.trim().replace(/^-/, ''))) throw fail(409, 'Phiên chạy lệnh vẫn đang bận với lệnh trước');
+  if (!isShell(stdout)) throw fail(409, 'Phiên chạy lệnh vẫn đang bận với lệnh trước');
 }
 
 export function scriptRoutes({ paths, sessions }) {

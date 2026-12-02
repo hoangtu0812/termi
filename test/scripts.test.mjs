@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { makeTargets, packageScripts } from '../src/project-scripts.mjs';
-import { runSessionName } from '../src/routes/scripts.mjs';
+import { idleRunSessions, runSessionName } from '../src/run-sessions.mjs';
 import { startTestServer } from './helpers/server.mjs';
 
 let app;
@@ -47,4 +47,21 @@ test('list and run a project script in its own shell session', async () => {
   const sessions = (await app.get('/api/sessions')).json();
   assert.ok(sessions.some(s => s.name === 'run-My-App' && s.dir === project));
   assert.equal((await app.get('/api/scripts?dir=%2Fetc')).status, 403);
+});
+
+test('idleRunSessions picks only quiet, detached run sessions sitting at a shell', () => {
+  const now = 10_000_000;
+  const old = String(now / 1000 - 3600);
+  const fresh = String(now / 1000 - 60);
+  const lines = [
+    ['run-a', old, '0', 'zsh'],
+    ['run-b', fresh, '0', 'zsh'],
+    ['run-c', old, '1', 'zsh'],
+    ['run-d', old, '0', 'node'],
+    ['run-e', old, '0', '-bash'],
+    ['run-e', old, '0', 'vim'],
+    ['work', old, '0', 'zsh'],
+    ['run-f', old, '0', '-bash'],
+  ].map(cols => cols.join('\t')).join('\n');
+  assert.deepEqual(idleRunSessions(lines, now), ['run-a', 'run-f']);
 });

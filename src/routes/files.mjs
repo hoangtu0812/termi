@@ -5,6 +5,7 @@ import path from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { MAX_OUTPUT_CHARS, MAX_UPLOAD_BYTES } from '../config.mjs';
 import { fail } from '../errors.mjs';
+import { grepFiles } from '../content-search.mjs';
 import { findFiles } from '../file-search.mjs';
 import { gitMarks } from '../git/marks.mjs';
 import { IMAGE_TYPES } from '../http/static.mjs';
@@ -67,6 +68,11 @@ export function fileRoutes({ paths, uploadDir }) {
     async 'GET /api/find'(query) {
       const dir = await paths.need(query.get('dir'));
       return findFiles(dir, (query.get('q') || '').trim());
+    },
+
+    async 'GET /api/grep'(query) {
+      const dir = await paths.need(query.get('dir'));
+      return grepFiles(dir, (query.get('q') || '').trim());
     },
 
     async 'GET /api/file'(query) {
