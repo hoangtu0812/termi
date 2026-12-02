@@ -59,7 +59,8 @@ test('quiet-hours clock times', () => {
 });
 
 test('keys that may be sent to a session', () => {
-  for (const ok of ['Escape', 'C-c', 'BTab', 'Enter', 'Home', 'DC', '1', '9']) assert.ok(validKey(ok), ok);
+  const allowed = ['Escape', 'C-c', 'C-r', 'C-l', 'M-Enter', 'BTab', 'Enter', 'Home', 'DC', '1', '9'];
+  for (const ok of allowed) assert.ok(validKey(ok), ok);
   for (const bad of ['0', '10', 'C-z', 'q', 'enter', '']) assert.ok(!validKey(bad), bad);
 });
 

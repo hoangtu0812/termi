@@ -3,7 +3,7 @@ import { $ } from './dom.mjs';
 import { S, go, st } from './state.mjs';
 import { sessionTab } from './tab-memory.mjs';
 
-const ordered = () => [...S.list].sort((a, b) => a.name.localeCompare(b.name));
+export const ordered = () => [...S.list].sort((a, b) => a.name.localeCompare(b.name));
 function switchSession(step) {
   const list = ordered(),
     i = list.findIndex(x => x.name === st().s);

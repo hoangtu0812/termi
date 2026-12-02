@@ -1,4 +1,5 @@
 import { api, base, toast } from './api.mjs';
+import { sessionKey } from './session-chips.mjs';
 import { setTerm } from './conn.mjs';
 import { installModifiers } from './key-mods.mjs';
 import { $, wide } from './dom.mjs';
@@ -167,6 +168,7 @@ function attachTerminal(w, t, entry) {
   w.document.addEventListener('keydown', fitTmux, true);
   w.document.addEventListener('keydown', paletteKey, true);
   w.document.addEventListener('keydown', tabKey, true);
+  w.document.addEventListener('keydown', sessionKey, true);
   w.document.addEventListener('keydown', panelKey, true);
 }
 

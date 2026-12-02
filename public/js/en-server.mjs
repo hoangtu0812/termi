@@ -58,4 +58,7 @@ export const EN_SERVER = {
   'Không tìm thấy lần chạy': 'Run not found',
   'Lần chạy không hợp lệ': 'Invalid run',
   'Không tìm thấy hội thoại': 'Conversation not found',
+  'File đã bị thay đổi ở nơi khác sau khi bạn mở': 'The file changed somewhere else after you opened it',
+  'File quá lớn để sửa trong app (tối đa 256KB)': 'The file is too large to edit in the app (256KB max)',
+  'Thiếu thời điểm mở file': 'Missing the time the file was opened',
 };

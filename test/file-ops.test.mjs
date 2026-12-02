@@ -59,3 +59,23 @@ test('upload a file into a chosen folder keeps its name and never overwrites', a
   const outside = { ...headers, 'x-dir': encodeURIComponent('/etc') };
   assert.equal((await app.request('POST', '/api/fs/upload', { headers: outside, body: 'x' })).status, 403);
 });
+
+test('save an edited file only when nobody changed it since it was opened', async () => {
+  const file = path.join(box, 'edit.txt');
+  await fs.writeFile(file, 'one\n', { mode: 0o640 });
+  const opened = (await app.get(`/api/file?path=${encodeURIComponent(file)}`)).json();
+  assert.equal(opened.editable, true);
+  const save = (mtime, body) => app.request('POST', '/api/fs/write', {
+    headers: { 'x-termi': '1', 'x-path': encodeURIComponent(file), 'x-mtime': String(mtime) }, body,
+  });
+  const saved = await save(opened.mtime, 'two\n');
+  assert.equal(saved.status, 200);
+  assert.equal(await fs.readFile(file, 'utf8'), 'two\n');
+  assert.equal((await fs.stat(file)).mode & 0o777, 0o640);
+  assert.equal((await save(opened.mtime, 'stale\n')).status, 409);
+  assert.equal(await fs.readFile(file, 'utf8'), 'two\n');
+  assert.equal((await save('any', 'forced\n')).status, 200);
+  assert.equal((await save(saved.json().mtime, 'x'.repeat(256 * 1024 + 1))).status, 413);
+  assert.equal(await fs.readFile(file, 'utf8'), 'forced\n');
+  assert.deepEqual((await fs.readdir(box)).filter(name => name.includes('.termi-')), []);
+});

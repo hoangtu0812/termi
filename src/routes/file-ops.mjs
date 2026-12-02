@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fail } from '../errors.mjs';
 import { streamingBody } from '../http/router.mjs';
+import { MAX_EDIT_BYTES, readCapped, replaceFile } from '../file-write.mjs';
 import { validFileName } from '../validate.mjs';
 import { saveUpload } from './files.mjs';
 
@@ -64,6 +65,14 @@ export function fileOpRoutes({ paths, trash }) {
       const target = await freePath(dir, decoded(req.headers['x-filename']));
       await saveUpload(req, target);
       return { path: target };
+    }),
+
+    'POST /api/fs/write': streamingBody(async (_, __, req) => {
+      const file = await paths.need(decoded(req.headers['x-path']), 'file');
+      const expected = req.headers['x-mtime'] === 'any' ? null : Number(req.headers['x-mtime']);
+      if (Number.isNaN(expected)) throw fail(400, 'Thiếu thời điểm mở file');
+      const data = await readCapped(req, MAX_EDIT_BYTES);
+      return { path: file, mtime: await replaceFile(file, data, expected) };
     }),
   };
 }

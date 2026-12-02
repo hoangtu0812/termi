@@ -8,6 +8,11 @@ Mọi thay đổi đáng chú ý của termi được ghi ở đây. Định d�
 
 ## [Unreleased]
 
+### Thêm
+- Sửa file chữ nhỏ (tới 256KB) ngay trong khung xem file: nút "Sửa" mở trình soạn có số dòng, Ctrl/⌘+S để lưu; nếu file đã bị thay đổi ở nơi khác kể từ lúc mở, termi hỏi trước khi ghi đè. File được ghi nguyên khối và giữ nguyên quyền truy cập.
+- Giữ lâu một phím trên hàng phím cảm ứng để gửi phím phụ (ghi nhỏ ở góc phím): Esc → `~`, Tab → `/`, ⇧Tab → `|`, ^C → ^R, ^D → ^L, ⏎ → Alt+Enter (xuống dòng trong Claude Code), PgUp → Home, PgDn → End.
+- Dải chip phiên phía trên terminal hiện mọi phiên kèm trạng thái, chạm một lần để chuyển; có bàn phím thì Alt+Shift+1…9 nhảy tới chín phiên đầu.
+
 ## [1.23.0] - 2026-12-02
 
 ### Thêm

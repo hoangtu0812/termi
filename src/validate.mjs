@@ -12,7 +12,7 @@ const MAX_FILE_NAME_LENGTH = 255;
 const FILE_NAME_FORBIDDEN = /[/\\\0]/;
 const NAMED_KEYS = [
   'Escape', 'C-c', 'C-d', 'Tab', 'BTab', 'Up', 'Down', 'Left', 'Right', 'Enter', 'PageUp', 'PageDown',
-  'Home', 'End', 'DC',
+  'Home', 'End', 'DC', 'C-r', 'C-l', 'M-Enter',
 ];
 const MENU_NUMBER_KEYS = [...'123456789'];
 const ALLOWED_KEYS = new Set([...NAMED_KEYS, ...MENU_NUMBER_KEYS]);
