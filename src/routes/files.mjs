@@ -7,6 +7,7 @@ import { MAX_OUTPUT_CHARS, MAX_UPLOAD_BYTES } from '../config.mjs';
 import { fail } from '../errors.mjs';
 import { grepFiles } from '../content-search.mjs';
 import { findFiles } from '../file-search.mjs';
+import { MAX_EDIT_BYTES } from '../file-write.mjs';
 import { gitMarks } from '../git/marks.mjs';
 import { IMAGE_TYPES } from '../http/static.mjs';
 import { rawResponse, streamingBody } from '../http/router.mjs';
@@ -80,7 +81,9 @@ export function fileRoutes({ paths, uploadDir }) {
       if (IMAGE_TYPES[path.extname(file).toLowerCase()]) return { path: file, image: true };
       const data = await readStart(file);
       if (data.includes(0)) return { path: file, binary: true };
-      return { path: file, text: clip(data.toString('utf8')) };
+      const { mtimeMs, size } = await fs.stat(file);
+      const editable = size <= MAX_EDIT_BYTES;
+      return { path: file, text: clip(data.toString('utf8')), mtime: mtimeMs, editable };
     },
 
     async 'GET /api/raw'(query) {

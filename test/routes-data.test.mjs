@@ -47,7 +47,9 @@ test('file listing', async () => {
 
 test('file contents', async () => {
   const file = name => app.get(`/api/file?path=${q(path.join(repo, name))}`).then(res => res.json());
-  assert.deepEqual(await file('a.txt'), { path: path.join(repo, 'a.txt'), text: 'one\n' });
+  const text = await file('a.txt');
+  assert.equal(typeof text.mtime, 'number');
+  assert.deepEqual({ ...text, mtime: 0 }, { path: path.join(repo, 'a.txt'), text: 'one\n', mtime: 0, editable: true });
   assert.deepEqual(await file('blob.bin'), { path: path.join(repo, 'blob.bin'), binary: true });
   assert.deepEqual(await file('pic.png'), { path: path.join(repo, 'pic.png'), image: true });
   assert.equal((await app.get(`/api/file?path=${q(repo)}`)).status, 403);
