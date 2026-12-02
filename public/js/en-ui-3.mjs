@@ -164,4 +164,10 @@ export const EN_UI_3 = {
   'Tên không hợp lệ': 'Invalid name',
   'Tên nhánh không hợp lệ': 'Invalid branch name',
   'Tên thư mục mới': 'New folder name',
+  'Chữ trong file': 'Text',
+  'Tìm theo': 'Search by',
+  'Tìm chữ bên trong các file…': 'Search text inside files…',
+  'Không file nào chứa "{0}"': 'No file contains "{0}"',
+  'Phiên này chưa chạy agent và project chưa có lệnh nào': 'No agent is running here and the project has no commands',
+  'Đang tìm lệnh của project…': 'Looking for project commands…',
 };

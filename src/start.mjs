@@ -40,6 +40,7 @@ import { createSnapshots } from './snapshot.mjs';
 import { createStore } from './store.mjs';
 import { machineUsage } from './system.mjs';
 import { createTtydWatchdog } from './ttyd-watchdog.mjs';
+import { RUN_SWEEP_MS, sweepRunSessions } from './run-sessions.mjs';
 
 const PRIVATE_DIR = 0o700;
 const WATCH_MS = 3000;
@@ -118,6 +119,7 @@ function startTimers({ watcher, ciWatcher, snapshots, checkTtyd, rotateLogs, inc
     setInterval(logged('ci-watch', ciWatcher.tick), CI_WATCH_MS),
     setInterval(logged('snapshot', snapshots.save), SNAPSHOT_MS),
     setInterval(logged('watchdog', checkTtyd), WATCHDOG_MS),
+    setInterval(logged('run-sweep', () => sweepRunSessions()), RUN_SWEEP_MS),
     setTimeout(logged('snapshot', snapshots.save), FIRST_SNAPSHOT_MS),
   ];
 }

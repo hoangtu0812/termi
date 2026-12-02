@@ -79,10 +79,17 @@ function scriptNodes() {
   return [heading(t('Lệnh của project')), ...scripts.map(script => scriptButton(dir, script, close))];
 }
 
+const agentButtons = (rows, agent) => (agent ? rows.map(row => actionButton(row, agent)).filter(Boolean) : []);
+
 function renderQuick(agent) {
-  const general = quickList().map(row => actionButton(row, agent)).filter(Boolean);
-  const own = asRows(S.quickProject || []).map(row => actionButton(row, agent)).filter(Boolean);
+  const general = agentButtons(quickList(), agent);
+  const own = agentButtons(asRows(S.quickProject || []), agent);
   const scripts = scriptNodes();
+  if (!general.length && !scripts.length) {
+    const loaded = S.projectScripts?.dir === cur()?.dir;
+    const note = loaded ? t('Phiên này chưa chạy agent và project chưa có lệnh nào') : t('Đang tìm lệnh của project…');
+    return $('quick-list').replaceChildren(el('div', 'empty', note));
+  }
   if (!own.length) return $('quick-list').replaceChildren(...general, ...scripts);
   $('quick-list').replaceChildren(heading(t('Riêng {0}', projectName())), ...own, heading(t('Dùng chung')), ...general,
     ...scripts);
@@ -90,18 +97,18 @@ function renderQuick(agent) {
 const BLANK_ACTION = { emoji: '⚡', name: '', desc: '', text: '', ask: false };
 
 function openQuick() {
-  if (!cur()?.agent) return toast(t('Phiên này chưa chạy agent nào'), true);
+  if (!cur()) return;
   renderQuick(cur().agent);
   $('d-quick').showModal();
   const dir = encodeURIComponent(cur().dir);
-  const scripts = loadScripts(cur().dir).catch(() => null);
+  const scripts = loadScripts(cur().dir).catch(() => ({ dir: cur().dir, scripts: [] }));
   const own = api(`api/quick/project?dir=${dir}`).catch(() => null);
   Promise.all([api('api/quick').catch(() => S.quickCustom), own, scripts])
     .then(([general, own, projectScripts]) => {
       S.quickCustom = general;
       S.quickProject = own;
       S.projectScripts = projectScripts;
-      if ($('d-quick').open && !S.quickEditing) renderQuick(cur().agent);
+      if ($('d-quick').open && !S.quickEditing) renderQuick(cur()?.agent);
     });
 }
 

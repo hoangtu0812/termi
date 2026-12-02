@@ -8,6 +8,17 @@ Mọi thay đổi đáng chú ý của termi được ghi ở đây. Định d�
 
 ## [Unreleased]
 
+### Thêm
+- Ô tìm trong tab File có chế độ "Chữ trong file" để tìm bên trong nội dung file (không phân biệt hoa thường, bỏ qua file bị ignore, `node_modules` và file nhị phân); chạm vào kết quả sẽ mở file đúng dòng đó và tô sáng.
+
+### Thay đổi
+- Hàng phím cảm ứng thành lưới phím cố định, tô màu theo nhóm (phím bổ trợ, phím điều khiển, điều hướng, soạn thảo, công cụ), cụm mũi tên gom về bên phải, thấy hết phím mà không phải cuộn ngang; terminal nằm trong khung bo góc có lề.
+- Bảng Thao tác nhanh mở được cả ở phiên chưa chạy agent, nên chạy được lệnh của project từ một phiên shell thường.
+- Phiên `run-<project>` nằm yên ở dấu nhắc shell, không ai mở, quá 30 phút sẽ tự đóng.
+
+### Sửa
+- Lệnh của project không còn hiện hai lần trong terminal của phiên `run-<project>` mới tạo; termi chờ shell hiện dấu nhắc rồi mới gõ lệnh.
+
 ## [1.22.0] - 2026-11-30
 
 ### Thêm

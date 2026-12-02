@@ -111,7 +111,6 @@ export const EN_UI_2 = {
   '✓ đồng bộ': '✓ in sync',
   '＋ Thêm': '＋ Add',
   '💻 {0} (máy này)': '💻 {0} (this machine)',
-  '📋 Chép': '📋 Copy',
   'Cỡ chữ {0}': 'Font size {0}',
   'Mất mạng: tin được giữ lại và sẽ tự gửi khi có mạng':
     'Offline: the message is kept and will be sent when the connection returns',
