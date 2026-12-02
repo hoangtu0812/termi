@@ -8,6 +8,8 @@ Mọi thay đổi đáng chú ý của termi được ghi ở đây. Định d�
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-02
+
 ### Thêm
 - Ô tìm trong tab File có chế độ "Chữ trong file" để tìm bên trong nội dung file (không phân biệt hoa thường, bỏ qua file bị ignore, `node_modules` và file nhị phân); chạm vào kết quả sẽ mở file đúng dòng đó và tô sáng.
 

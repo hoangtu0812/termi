@@ -6,6 +6,8 @@ All notable changes to termi are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-02
+
 ### Added
 - Files search has a "Text" mode that searches inside files (case-insensitive, skipping ignored files, `node_modules` and binaries); tapping a match opens the file at that line and highlights it.
 
