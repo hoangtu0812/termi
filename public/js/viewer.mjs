@@ -1,6 +1,7 @@
 import { api, base, safely, toast } from './api.mjs';
 import { insertText } from './attachments.mjs';
 import { $, el, ltr, short } from './dom.mjs';
+import { fileEditor } from './file-editor.mjs';
 import { codeNode, markLine } from './highlight.mjs';
 import { markdownNode } from './markdown.mjs';
 import { go, st } from './state.mjs';
@@ -33,6 +34,8 @@ function showTab(tab) {
   $('v-body').replaceChildren(tab.nodes[tab.shown]);
   $('v-body').scrollTop = tab.scroll;
   $('v-insert').hidden = !tab.insertPath || !st().s;
+  $('v-edit').hidden = !tab.edit;
+  $('v-edit').onclick = tab.edit;
   $('v-insert').onclick = () => {
     insertText(tab.insertPath);
     go({ t: 'term', v: null });
@@ -86,8 +89,21 @@ export function openViewer(title, node, insertPath, alt) {
   if (tabs.length > MAX_TABS) tabs.shift();
   showTab(tab);
   go({ v: 1 });
+  return tab;
 }
 export const rawUrl = p => new URL(base() + 'api/raw?path=' + encodeURIComponent(p), location.href).href;
+async function textView(r, p, line) {
+  const raw = el('pre', null, r.binary ? t('(file nhị phân, không hiển thị được)') : r.text);
+  if (!r.text) return [raw];
+  if (line || !/\.(md|markdown)$/i.test(p)) return [markLine(await codeNode(r.text, p).catch(() => raw), line)];
+  try {
+    return [await markdownNode(r.text, p), [t('Xem mã'), raw]];
+  } catch (e) {
+    toast(e.message, true);
+    return [raw];
+  }
+}
+
 export const openFile = safely(async (p, line) => {
   const r = await api('api/file?path=' + encodeURIComponent(p));
   if (r.image) {
@@ -96,19 +112,11 @@ export const openFile = safely(async (p, line) => {
     img.alt = p;
     return openViewer(short(p), img, p);
   }
-  const raw = el('pre', null, r.binary ? t('(file nhị phân, không hiển thị được)') : r.text);
-  if (!r.text) return openViewer(short(p), raw, p);
-  if (line || !/\.(md|markdown)$/i.test(p)) {
-    return openViewer(short(p), markLine(await codeNode(r.text, p).catch(() => raw), line), p);
-  }
-  let md;
-  try {
-    md = await markdownNode(r.text, p);
-  } catch (e) {
-    toast(e.message, true);
-    return openViewer(short(p), raw, p);
-  }
-  openViewer(short(p), md, p, [t('Xem mã'), raw]);
+  const [node, alt] = await textView(r, p, line);
+  const tab = openViewer(short(p), node, p, alt);
+  if (!r.editable || r.binary) return;
+  tab.edit = () => openViewer(short(p), fileEditor({ path: p, text: r.text, mtime: r.mtime }, () => openFile(p)), p);
+  showTab(tab);
 });
 export function setupViewer() {
   $('v-close').onclick = () => history.back();

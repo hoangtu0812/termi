@@ -6,6 +6,11 @@ All notable changes to termi are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- Edit small text files (up to 256KB) from the file viewer: an "Edit" button opens an editor with line numbers, Ctrl/⌘+S saves, and if the file changed elsewhere since it was opened termi asks before overwriting it. Saves are atomic and keep the file's permissions.
+- Long-press a key in the touch key bar for its second key, shown small in its corner: Esc → `~`, Tab → `/`, ⇧Tab → `|`, ^C → ^R, ^D → ^L, ⏎ → Alt+Enter (a new line in Claude Code), PgUp → Home, PgDn → End.
+- A strip of session chips above the terminal shows every session with its state and switches with one tap; with a keyboard, Alt+Shift+1…9 jumps to the first nine.
+
 ## [1.23.0] - 2026-12-02
 
 ### Added

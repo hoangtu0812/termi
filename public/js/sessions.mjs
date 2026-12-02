@@ -1,4 +1,5 @@
 import { api, safely, toast } from './api.mjs';
+import { renderChips } from './session-chips.mjs';
 import { $, STATE, agentName, ago, dur, el } from './dom.mjs';
 import { agentAvatar, icon } from './icons.mjs';
 import { renderOthers } from './machines.mjs';
@@ -228,6 +229,7 @@ function projectNodes(view, project) {
 }
 
 export function renderSessions() {
+  renderChips();
   const box = $('sessions');
   const projects = S.projects || [];
   if (!S.list.length && !projects.length) {

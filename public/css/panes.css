@@ -38,6 +38,9 @@
 .keys button[data-g=tool] { --k:var(--acc); }
 .keys button svg.i { width:17px; height:17px; }
 .keys button.glyph { font-size:15px; }
+.keys button[data-alt]::before {
+  content:attr(data-alt); position:absolute; top:1px; right:4px; font-size:8.5px; line-height:1.2; opacity:.65;
+}
 #keys2 button { height:34px; }
 .keys button:active {
   transform:translateY(1px); box-shadow:none; background:color-mix(in srgb, var(--k) 22%, var(--card));
@@ -256,3 +259,15 @@ select.sel {
 @media (hover: hover) {
   #sidebody .btn.sm:not(.pri):hover { border-color:transparent; background:var(--hover); color:var(--fg); }
 }
+.tchips { flex:none; display:flex; gap:6px; padding:6px 6px 0; overflow-x:auto; scrollbar-width:none; }
+.tchips::-webkit-scrollbar { display:none; }
+.tchips .tchip {
+  flex:none; display:inline-flex; align-items:center; gap:6px; max-width:180px; height:28px; padding:0 10px 0 8px;
+  border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--dim); font-size:12.5px;
+}
+.tchip .tl { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.tchip kbd {
+  font:600 10px var(--mono); color:var(--faint); background:var(--hover); border-radius:4px; padding:1px 4px;
+}
+.tchips .tchip.on { border-color:var(--acc); background:var(--acc-soft); color:var(--fg); }
+@media (hover: hover) { .tchips .tchip:hover { background:var(--hover); color:var(--fg); } }

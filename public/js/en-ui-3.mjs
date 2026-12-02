@@ -170,4 +170,11 @@ export const EN_UI_3 = {
   'Không file nào chứa "{0}"': 'No file contains "{0}"',
   'Phiên này chưa chạy agent và project chưa có lệnh nào': 'No agent is running here and the project has no commands',
   'Đang tìm lệnh của project…': 'Looking for project commands…',
+  '{0}\n\nVẫn ghi đè bằng bản bạn đang sửa?': '{0}\n\nOverwrite it with your version anyway?',
+  'Nội dung file': 'File contents',
+  'Bỏ các thay đổi chưa lưu?': 'Discard unsaved changes?',
+  'Đã lưu {0}': 'Saved {0}',
+  'Đang sửa': 'Editing',
+  'Giữ để gửi {0}': 'Hold to send {0}',
+  'Chuyển phiên': 'Switch session',
 };

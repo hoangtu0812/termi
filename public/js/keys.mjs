@@ -1,3 +1,4 @@
+import { onMenu } from './action-menu.mjs';
 import { api, safely } from './api.mjs';
 import { $, el } from './dom.mjs';
 import { icon } from './icons.mjs';
@@ -11,18 +12,21 @@ const ESC = '\x1b';
 const REPEAT_DELAY_MS = 400;
 const REPEAT_EVERY_MS = 70;
 const EXTRA_ROW_KEY = 'termi-keys-extra';
+const HOLD_VIBRATION_MS = 12;
 
 const arrow = (label, key, code) => ({ label, key, seq: `${ESC}[${code}`, repeat: true, group: 'nav' });
+const HOME = { label: 'Home', key: 'Home', seq: `${ESC}[H` };
+const END = { label: 'End', key: 'End', seq: `${ESC}[F` };
 const TOP_ROW = [
-  { label: 'Esc', key: 'Escape', seq: ESC, group: 'ctl' },
-  { label: 'Tab', key: 'Tab', seq: '\t', group: 'edit' },
-  { label: '⇧Tab', key: 'BTab', seq: `${ESC}[Z`, group: 'edit' },
-  { label: '^C', key: 'C-c', seq: '\x03', group: 'ctl' },
-  { label: '^D', key: 'C-d', seq: '\x04', group: 'ctl' },
-  { label: '⏎', key: 'Enter', seq: '\r', group: 'edit' },
-  { label: 'PgUp', key: 'PageUp', seq: `${ESC}[5~`, group: 'nav' },
+  { label: 'Esc', key: 'Escape', seq: ESC, group: 'ctl', alt: { label: '~', text: '~' } },
+  { label: 'Tab', key: 'Tab', seq: '\t', group: 'edit', alt: { label: '/', text: '/' } },
+  { label: '⇧Tab', key: 'BTab', seq: `${ESC}[Z`, group: 'edit', alt: { label: '|', text: '|' } },
+  { label: '^C', key: 'C-c', seq: '\x03', group: 'ctl', alt: { label: '^R', key: 'C-r', seq: '\x12' } },
+  { label: '^D', key: 'C-d', seq: '\x04', group: 'ctl', alt: { label: '^L', key: 'C-l', seq: '\x0c' } },
+  { label: '⏎', key: 'Enter', seq: '\r', group: 'edit', alt: { label: '⌥⏎', key: 'M-Enter', seq: `${ESC}\r` } },
+  { label: 'PgUp', key: 'PageUp', seq: `${ESC}[5~`, group: 'nav', alt: HOME },
   arrow('↑', 'Up', 'A'),
-  { label: 'PgDn', key: 'PageDown', seq: `${ESC}[6~`, group: 'nav' },
+  { label: 'PgDn', key: 'PageDown', seq: `${ESC}[6~`, group: 'nav', alt: END },
 ];
 const MODIFIERS = [
   { label: 'Ctrl', mod: 'ctrl', group: 'mod' },
@@ -31,8 +35,8 @@ const MODIFIERS = [
 const ARROWS = [arrow('←', 'Left', 'D'), arrow('↓', 'Down', 'B'), arrow('→', 'Right', 'C')];
 const EXTRA_KEYS = [
   ...[...'/|~`-_\\{}[]<>$&;:!@#*'].map(char => ({ label: char, text: char, group: 'sym' })),
-  { label: 'Home', key: 'Home', seq: `${ESC}[H`, group: 'nav' },
-  { label: 'End', key: 'End', seq: `${ESC}[F`, group: 'nav' },
+  { ...HOME, group: 'nav' },
+  { ...END, group: 'nav' },
   { label: 'Del', key: 'DC', seq: `${ESC}[3~`, repeat: true, group: 'ctl' },
 ];
 
@@ -61,6 +65,15 @@ function holdToRepeat(button, fire) {
   button.onclick = event => event.detail === 0 && fire();
 }
 
+function addAltKey(button, alt) {
+  button.dataset.alt = alt.label;
+  button.title = t('Giữ để gửi {0}', alt.label);
+  onMenu(button, () => {
+    navigator.vibrate?.(HOLD_VIBRATION_MS);
+    sendKey(alt);
+  });
+}
+
 function keyButton(spec) {
   const button = el('button', spec.mod ? 'mod' : null, spec.label);
   button.type = 'button';
@@ -75,6 +88,7 @@ function keyButton(spec) {
   } else {
     button.onclick = () => sendKey(spec);
   }
+  if (spec.alt) addAltKey(button, spec.alt);
   return button;
 }
 
