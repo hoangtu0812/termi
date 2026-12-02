@@ -1,6 +1,6 @@
 {
   "name": "termi",
-  "version": "1.23.0",
+  "version": "1.24.0",
   "description": "Điều khiển Claude Code, tmux và git trên Mac mini từ điện thoại",
   "private": true,
   "type": "module",
