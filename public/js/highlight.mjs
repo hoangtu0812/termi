@@ -84,3 +84,22 @@ function withLineNumbers(text, pre) {
   wrap.append(el('pre', 'ln', numbers), pre);
   return wrap;
 }
+
+function showLine(node, numbers, line) {
+  const style = getComputedStyle(numbers);
+  const height = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.5;
+  const top = numbers.offsetTop + parseFloat(style.paddingTop) + (line - 1) * height;
+  const band = el('div', 'lnhit');
+  Object.assign(band.style, { top: `${top}px`, height: `${height}px` });
+  node.append(band);
+  const body = node.closest('#v-body');
+  if (body) body.scrollTop = top - body.clientHeight / 3;
+}
+
+export function markLine(node, line) {
+  const numbers = node.querySelector?.('pre.ln');
+  if (!numbers || !line) return node;
+  const show = () => requestAnimationFrame(() => showLine(node, numbers, line));
+  node.addEventListener('viewer-show', show, { once: true });
+  return node;
+}

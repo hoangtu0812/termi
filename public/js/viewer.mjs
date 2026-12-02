@@ -1,7 +1,7 @@
 import { api, base, safely, toast } from './api.mjs';
 import { insertText } from './attachments.mjs';
 import { $, el, ltr, short } from './dom.mjs';
-import { codeNode } from './highlight.mjs';
+import { codeNode, markLine } from './highlight.mjs';
 import { markdownNode } from './markdown.mjs';
 import { go, st } from './state.mjs';
 import { t } from './i18n.mjs';
@@ -88,7 +88,7 @@ export function openViewer(title, node, insertPath, alt) {
   go({ v: 1 });
 }
 export const rawUrl = p => new URL(base() + 'api/raw?path=' + encodeURIComponent(p), location.href).href;
-export const openFile = safely(async p => {
+export const openFile = safely(async (p, line) => {
   const r = await api('api/file?path=' + encodeURIComponent(p));
   if (r.image) {
     const img = el('img');
@@ -98,7 +98,9 @@ export const openFile = safely(async p => {
   }
   const raw = el('pre', null, r.binary ? t('(file nhị phân, không hiển thị được)') : r.text);
   if (!r.text) return openViewer(short(p), raw, p);
-  if (!/\.(md|markdown)$/i.test(p)) return openViewer(short(p), await codeNode(r.text, p).catch(() => raw), p);
+  if (line || !/\.(md|markdown)$/i.test(p)) {
+    return openViewer(short(p), markLine(await codeNode(r.text, p).catch(() => raw), line), p);
+  }
   let md;
   try {
     md = await markdownNode(r.text, p);

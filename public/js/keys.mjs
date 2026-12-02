@@ -1,5 +1,6 @@
 import { api, safely } from './api.mjs';
 import { $, el } from './dom.mjs';
+import { icon } from './icons.mjs';
 import { modOn, toggleMod, watchMods } from './key-mods.mjs';
 import { st } from './state.mjs';
 import { fontSize, setFont, termWin } from './terminal.mjs';
@@ -11,28 +12,28 @@ const REPEAT_DELAY_MS = 400;
 const REPEAT_EVERY_MS = 70;
 const EXTRA_ROW_KEY = 'termi-keys-extra';
 
-const arrow = (label, key, code) => ({ label, key, seq: `${ESC}[${code}`, repeat: true });
-const MAIN_KEYS = [
-  { label: 'Esc', key: 'Escape', seq: ESC },
-  { label: '⇧Tab', key: 'BTab', seq: `${ESC}[Z` },
-  { label: '^C', key: 'C-c', seq: '\x03' },
-  { label: 'Ctrl', mod: 'ctrl' },
-  { label: 'Alt', mod: 'alt' },
+const arrow = (label, key, code) => ({ label, key, seq: `${ESC}[${code}`, repeat: true, group: 'nav' });
+const TOP_ROW = [
+  { label: 'Esc', key: 'Escape', seq: ESC, group: 'ctl' },
+  { label: 'Tab', key: 'Tab', seq: '\t', group: 'edit' },
+  { label: '⇧Tab', key: 'BTab', seq: `${ESC}[Z`, group: 'edit' },
+  { label: '^C', key: 'C-c', seq: '\x03', group: 'ctl' },
+  { label: '^D', key: 'C-d', seq: '\x04', group: 'ctl' },
+  { label: '⏎', key: 'Enter', seq: '\r', group: 'edit' },
+  { label: 'PgUp', key: 'PageUp', seq: `${ESC}[5~`, group: 'nav' },
   arrow('↑', 'Up', 'A'),
-  arrow('↓', 'Down', 'B'),
-  arrow('←', 'Left', 'D'),
-  arrow('→', 'Right', 'C'),
-  { label: 'Tab', key: 'Tab', seq: '\t' },
-  { label: '⏎', key: 'Enter', seq: '\r' },
-  { label: 'PgUp', key: 'PageUp', seq: `${ESC}[5~` },
-  { label: 'PgDn', key: 'PageDown', seq: `${ESC}[6~` },
-  { label: '^D', key: 'C-d', seq: '\x04' },
+  { label: 'PgDn', key: 'PageDown', seq: `${ESC}[6~`, group: 'nav' },
 ];
+const MODIFIERS = [
+  { label: 'Ctrl', mod: 'ctrl', group: 'mod' },
+  { label: 'Alt', mod: 'alt', group: 'mod' },
+];
+const ARROWS = [arrow('←', 'Left', 'D'), arrow('↓', 'Down', 'B'), arrow('→', 'Right', 'C')];
 const EXTRA_KEYS = [
-  ...[...'/|~`-_\\{}[]<>$&;:!@#*'].map(char => ({ label: char, text: char })),
-  { label: 'Home', key: 'Home', seq: `${ESC}[H` },
-  { label: 'End', key: 'End', seq: `${ESC}[F` },
-  { label: 'Del', key: 'DC', seq: `${ESC}[3~`, repeat: true },
+  ...[...'/|~`-_\\{}[]<>$&;:!@#*'].map(char => ({ label: char, text: char, group: 'sym' })),
+  { label: 'Home', key: 'Home', seq: `${ESC}[H`, group: 'nav' },
+  { label: 'End', key: 'End', seq: `${ESC}[F`, group: 'nav' },
+  { label: 'Del', key: 'DC', seq: `${ESC}[3~`, repeat: true, group: 'ctl' },
 ];
 
 const sendKey = safely(async spec => {
@@ -63,6 +64,8 @@ function holdToRepeat(button, fire) {
 function keyButton(spec) {
   const button = el('button', spec.mod ? 'mod' : null, spec.label);
   button.type = 'button';
+  button.dataset.g = spec.group;
+  button.classList.toggle('glyph', [...spec.label].length === 1);
   if (spec.mod) {
     button.dataset.mod = spec.mod;
     button.setAttribute('aria-pressed', 'false');
@@ -86,6 +89,7 @@ function showMods() {
 function toolButton(label, name, onclick) {
   const button = el('button', 'fs', label);
   button.type = 'button';
+  button.dataset.g = 'tool';
   button.setAttribute('aria-label', name);
   button.onclick = onclick;
   return button;
@@ -122,14 +126,23 @@ function setupExtraRow() {
   return toggle;
 }
 
+function copyButton() {
+  const button = toolButton('', t('Mở chữ trong phiên để chọn và sao chép'), openCopyText);
+  button.innerHTML = icon('copy');
+  button.title = t('Chép');
+  return button;
+}
+
 export function setupKeys() {
   const keys = $('keys');
   keys.append(
-    toolButton(t('📋 Chép'), t('Mở chữ trong phiên để chọn và sao chép'), openCopyText),
+    ...TOP_ROW.map(keyButton),
+    ...MODIFIERS.map(keyButton),
+    copyButton(),
     setupExtraRow(),
-    ...MAIN_KEYS.map(keyButton),
     toolButton('A−', t('Chữ nhỏ hơn'), () => setFont(fontSize - 1)),
     toolButton('A+', t('Chữ to hơn'), () => setFont(fontSize + 1)),
+    ...ARROWS.map(keyButton),
   );
   for (const row of [keys, $('keys2')]) row.addEventListener('mousedown', event => event.preventDefault());
   watchMods(showMods);

@@ -1,4 +1,6 @@
-.term-wrap { position:relative; flex:1; min-height:0; background:#16181d; }
+.term-wrap {
+  position:relative; flex:1; min-height:0; margin:4px 4px 0; border-radius:8px; overflow:hidden; background:#16181d;
+}
 .tframe { display:block; width:100%; height:100%; border:0; background:#16181d; }
 .t-down {
   position:absolute;
@@ -16,24 +18,35 @@
 }
 .t-down svg.i { width:34px; height:34px; margin-bottom:6px; }
 .t-down small { font-size:14px; font-weight:400; opacity:.8; }
-.keys button.fs { font-family:inherit; font-weight:600; }
-.keys { display:flex; gap:6px; padding:8px 8px 0; overflow-x:auto; scrollbar-width:none; }
-.keys::-webkit-scrollbar { display:none; }
-.keys button {
-  flex:none;
-  height:32px;
-  min-width:40px;
-  padding:0 10px;
-  border-radius:6px;
-  border:1px solid var(--line);
-  background:var(--panel);
-  color:var(--dim);
-  font:12.5px var(--mono);
+.keys {
+  display:grid; grid-template-columns:repeat(9, minmax(0, 1fr)); gap:5px; padding:6px 6px 0;
+  width:100%; max-width:760px; margin-inline:auto;
 }
-.keys button:active { background:var(--hover); color:var(--fg); }
-#keys2 { padding-top:6px; }
-.keys button.on { border-color:var(--acc); background:var(--acc-soft); color:var(--acc); }
-@media (hover: hover) { .keys button:hover { background:var(--hover); color:var(--fg); } }
+#keys2 { grid-template-columns:repeat(auto-fill, minmax(36px, 1fr)); }
+.keys button {
+  --k:var(--dim);
+  position:relative; display:grid; place-items:center; height:38px; min-width:0; padding:0 2px;
+  border-radius:8px; border:1px solid color-mix(in srgb, var(--k) 30%, var(--line));
+  background:color-mix(in srgb, var(--k) 9%, var(--card));
+  box-shadow:inset 0 -2px 0 color-mix(in srgb, var(--k) 22%, transparent);
+  color:color-mix(in srgb, var(--k) 72%, var(--fg)); font:600 12px var(--mono); white-space:nowrap; overflow:hidden;
+}
+.keys button[data-g=mod] { --k:var(--del); }
+.keys button[data-g=ctl] { --k:var(--warn); }
+.keys button[data-g=nav] { --k:var(--blue); }
+.keys button[data-g=edit] { --k:var(--ok); }
+.keys button[data-g=tool] { --k:var(--acc); }
+.keys button svg.i { width:17px; height:17px; }
+.keys button.glyph { font-size:15px; }
+#keys2 button { height:34px; }
+.keys button:active {
+  transform:translateY(1px); box-shadow:none; background:color-mix(in srgb, var(--k) 22%, var(--card));
+}
+.keys button.on { background:color-mix(in srgb, var(--k) 30%, var(--card)); border-color:var(--k); color:var(--fg); }
+.keys button.on::after {
+  content:''; position:absolute; top:4px; right:4px; width:5px; height:5px; border-radius:50%; background:var(--k);
+}
+@media (hover: hover) { .keys button:hover { background:color-mix(in srgb, var(--k) 18%, var(--card)); } }
 .atts { display:flex; gap:8px; padding:8px 8px 0; overflow-x:auto; }
 .att {
   position:relative;

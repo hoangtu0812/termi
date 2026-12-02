@@ -6,7 +6,12 @@ All notable changes to termi are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- Files search has a "Text" mode that searches inside files (case-insensitive, skipping ignored files, `node_modules` and binaries); tapping a match opens the file at that line and highlights it.
+
 ### Changed
+- The touch key bar is a fixed grid of color-coded keycaps (modifiers, control keys, navigation, editing, tools) with the arrows grouped at the right, so every key is visible without sideways scrolling; the terminal sits in a rounded inset frame.
+- The Quick actions sheet opens in sessions without an agent too, so project commands can run from a plain shell session.
 - `run-<project>` sessions that sit idle at a shell prompt, detached, for 30 minutes are closed automatically.
 
 ### Fixed
